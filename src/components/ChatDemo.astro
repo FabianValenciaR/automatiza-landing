@@ -1,0 +1,82 @@
+---
+// Demo SIMULADA del producto: lista de automatizaciones, el chat con el cliente
+// y lo que el asistente hizo por detrás. Funciona sin JavaScript (radios + CSS).
+// Para la versión real: reemplazar este componente por uno conectado al bot.
+import { chatScenarios } from '../data/site';
+
+const flows = [
+  { name: 'Agenda por WhatsApp', meta: 'En vivo', state: 'live' },
+  { name: 'Recordatorios de citas', meta: 'En vivo', state: 'live' },
+  { name: 'Facturas a Excel', meta: 'En pruebas', state: 'test' },
+  { name: 'Reporte semanal', meta: 'En revisión', state: 'review' },
+];
+---
+<div class="app" data-slot="demo" data-kind="product" data-alt="Captura del producto real de Automatiza">
+  <aside class="app__side" aria-label="Automatizaciones de ejemplo">
+    <div class="app__brand">
+      <svg width="30" height="26" viewBox="0 0 73 64" aria-hidden="true"><path class="logo__a" d="M10 60 L25 13 L40 60" /><path class="logo__check" d="M3.5 28.5 L25 60 Q44 29 70 13 Q40 24 25.5 52 L5.5 27.5 Z" /></svg>
+      <span>Tu negocio</span>
+    </div>
+    <p class="app__side-title">Automatizaciones</p>
+    <ul class="flows">
+      {flows.map((f) => (
+        <li class={`flow flow--${f.state}`}>
+          <span class="flow__dot" aria-hidden="true"></span>
+          <span class="flow__name">{f.name}</span>
+          <span class="flow__meta">{f.meta}</span>
+        </li>
+      ))}
+    </ul>
+  </aside>
+
+  <div class="app__main">
+    <fieldset class="tabs">
+      <legend class="visually-hidden">Elige un negocio de ejemplo</legend>
+      {chatScenarios.map((s, i) => (
+        <>
+          <input type="radio" name="demo" id={`demo-${s.id}`} value={s.id} checked={i === 0} />
+          <label for={`demo-${s.id}`}>{s.tab}</label>
+        </>
+      ))}
+    </fieldset>
+
+    {chatScenarios.map((s) => (
+      <div class="scene" data-chat={s.id}>
+        <div class="chat" role="log" aria-label={`Conversación de ejemplo: ${s.business}`}>
+          <div class="chat__head">
+            <span class="chat__avatar" aria-hidden="true">IA</span>
+            <span class="chat__who">
+              <span class="chat__name">{s.business}</span>
+              <span class="chat__status">Asistente con IA, en línea</span>
+            </span>
+          </div>
+          <ol class="chat__body">
+            {s.messages.map((m, i) => (
+              <li class={`msg msg--${m.from}`} style={`--i: ${i}`}>
+                <span class="visually-hidden">{m.from === 'bot' ? 'Asistente:' : 'Cliente:'}</span>
+                {m.text}
+                <time class="msg__time">{m.time}</time>
+              </li>
+            ))}
+          </ol>
+          <div class="chat__input" aria-hidden="true">
+            <span>Escribe un mensaje</span>
+            <span class="chat__send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
+          </div>
+        </div>
+        <div class="done" aria-label="Lo que hizo el asistente">
+          <p class="done__title">Lo que hizo el asistente</p>
+          <dl class="done__list">
+            {s.done.map((d, i) => (
+              <div style={`--i: ${i + 4}`}>
+                <dt>{d.label}</dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="done__note">Revisado por un desarrollador senior antes de salir en vivo.</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

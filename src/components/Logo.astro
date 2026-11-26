@@ -1,0 +1,16 @@
+---
+// Símbolo de Automatiza: una "A" con un check verde que la atraviesa ("revisado").
+// centered: caja cuadrada centrada en la "A" (para insignias y recuadros); el check sobresale a la derecha.
+interface Props { size?: number; withWordmark?: boolean; centered?: boolean }
+const { size = 32, withWordmark = true, centered = false } = Astro.props;
+// La "A" ocupa x 6.75–43.25 e y 9.75–63.25: su centro es (25, 36.5).
+const viewBox = centered ? '-20 -8.5 90 90' : '0 0 73 64';
+const width = centered ? size : Math.round((size * 73) / 64);
+---
+<span class="logo">
+  <svg class="logo__mark" width={width} height={size} viewBox={viewBox} aria-hidden="true">
+    <path class="logo__a" d="M10 60 L25 13 L40 60" />
+    <path class="logo__check" d="M3.5 28.5 L25 60 Q44 29 70 13 Q40 24 25.5 52 L5.5 27.5 Z" />
+  </svg>
+  {withWordmark && <span class="logo__word">automatiza</span>}
+</span>

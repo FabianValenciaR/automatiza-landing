@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" role="img" aria-label="Automatiza">
+  <style>@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&amp;display=swap"); text { font-family: "Archivo", sans-serif; font-weight: 700; font-stretch: 125%; }</style>
+  <path d="M10 60 L25 13 L40 60" fill="none" stroke="#fdf9ef" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M3.5 28.5 L25 60 Q44 29 70 13 Q40 24 25.5 52 L5.5 27.5 Z" fill="#22c373" stroke="#22c373" stroke-width="1" stroke-linejoin="round"/>
+  <text x="84" y="50" font-size="40" fill="#fdf9ef" letter-spacing="-0.8">automatiza</text>
+</svg>

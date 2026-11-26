@@ -1,0 +1,95 @@
+---
+// Página interna para comparar propuestas de logo. No enlazada desde la landing.
+import '../styles/global.css';
+
+type Concept = { id: string; name: string; idea: string; word: string; wordClass: string; mark: string; vb?: string };
+
+// Marcas en un viewBox de 48x48 (o el que indique vb). "currentColor" = tinta; .g = verde de marca.
+const concepts: Concept[] = [
+  {
+    id: 'robusta', name: 'Anterior (referencia)', idea: 'La "A" robusta con el check largo, tal como estaba.',
+    word: 'automatiza', wordClass: 'w-700', vb: '0 0 96 64', mark: `<path d="M10 60 L25 13 L40 60" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path class="g gs" d="M3.5 28.5 L25 60 Q52 24 93 3.5 Q45 19 25.5 52 L5.5 27.5 Z" stroke-width="1" stroke-linejoin="round"/>`,
+  },
+  {
+    id: 'corto-1', name: 'Check un poco más corto', idea: 'El brazo derecho termina antes y algo más bajo, a la altura del vértice. El símbolo queda más compacto y cerca del nombre.',
+    word: 'automatiza', wordClass: 'w-700', vb: '0 0 83 64', mark: `<path d="M10 60 L25 13 L40 60" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path class="g gs" d="M3.5 28.5 L25 60 Q48 26 80 8 Q42.5 21 25.5 52 L5.5 27.5 Z" stroke-width="1" stroke-linejoin="round"/>`,
+  },
+  {
+    id: 'corto-2', name: 'Check más corto', idea: 'Un paso más: el brazo termina por debajo del vértice. La "A" gana protagonismo y el check se lee como sello.',
+    word: 'automatiza', wordClass: 'w-700', vb: '0 0 73 64', mark: `<path d="M10 60 L25 13 L40 60" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path class="g gs" d="M3.5 28.5 L25 60 Q44 29 70 13 Q40 24 25.5 52 L5.5 27.5 Z" stroke-width="1" stroke-linejoin="round"/>`,
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Propuestas de logo | Automatiza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
+    <style is:global>
+      .page { padding-block: var(--space-2xl) var(--space-3xl); }
+      .page > h1 { font-size: clamp(2rem, 3vw + 1rem, 3rem); text-transform: none; }
+      .page > p { margin-top: var(--space-sm); max-width: 60ch; }
+      .grid { display: grid; gap: var(--space-lg); margin-top: var(--space-2xl); }
+      .concept { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 340px; border-radius: var(--radius-lg); overflow: hidden; background: var(--sand); }
+      .concept--current { outline: 2px dashed var(--sand-2); outline-offset: -2px; }
+      .tile { display: grid; place-items: center; min-height: 220px; padding: var(--space-xl); }
+      .tile--light { background: var(--surface); color: var(--ink); }
+      .tile--dark { background: var(--ink); color: var(--cream); }
+      .lockup { display: inline-flex; align-items: center; gap: 14px; }
+      .lockup svg { height: 60px; width: auto; flex-shrink: 0; }
+      .ko { stroke: var(--ko, var(--surface)); } .tile--light { --ko: var(--surface); } .tile--dark, .fav { --ko: var(--ink); } .navbar { --ko: var(--cream); }
+      .word { font-variation-settings: "wdth" 125; font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; }
+      .w-500 { font-weight: 500; } .w-600 { font-weight: 600; } .w-700 { font-weight: 700; }
+      .w-caps { font-weight: 600; font-size: 1.75rem; letter-spacing: 0.06em; }
+      .g { fill: var(--green); } .gf { fill: var(--green); } .gs { stroke: var(--green); }
+      .tile--dark .gf { fill: var(--green); }
+      .info { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); }
+      .info h2 { font-size: var(--text-h3); }
+      .info p { font-size: var(--text-sm); line-height: 1.5; }
+      .sizes { display: flex; align-items: center; gap: var(--space-md); margin-top: auto; }
+      .fav { display: grid; place-items: center; border-radius: 6px; background: var(--ink); color: var(--cream); }
+      .fav svg { width: 80%; height: auto; max-height: 80%; }
+      .fav--16 { width: 16px; height: 16px; border-radius: 3px; } .fav--32 { width: 32px; height: 32px; } .fav--64 { width: 64px; height: 64px; border-radius: 14px; }
+      .navbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--cream); color: var(--ink); }
+      .navbar .lockup { gap: 8px; } .navbar svg { height: 26px; width: auto; } .navbar .word { font-size: 1rem; } .navbar .w-caps { font-size: 0.9375rem; }
+      .navbar span.btnish { padding: 6px 10px; border-radius: 6px; background: var(--green); color: var(--green-ink); font-size: 0.75rem; font-weight: 600; }
+      @media (max-width: 64rem) { .concept { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main class="container page">
+      <h1>Propuestas de logo, ronda 4</h1>
+      <p>La "A" robusta con el brazo derecho del check más corto, en dos largos. Cada una en fondo claro, en fondo oscuro, como favicon (16, 32 y 64 px) y dentro de la barra de navegación.</p>
+      <div class="grid">
+        {concepts.map((c) => (
+          <section class={`concept ${c.id === 'actual' ? 'concept--current' : ''}`} aria-labelledby={`h-${c.id}`}>
+            <div class="tile tile--light">
+              <span class="lockup"><svg viewBox={c.vb ?? "0 0 48 48"} aria-hidden="true" set:html={c.mark} /><span class={`word ${c.wordClass}`}>{c.word}</span></span>
+            </div>
+            <div class="tile tile--dark">
+              <span class="lockup"><svg viewBox={c.vb ?? "0 0 48 48"} aria-hidden="true" set:html={c.mark} /><span class={`word ${c.wordClass}`}>{c.word}</span></span>
+            </div>
+            <div class="info">
+              <h2 id={`h-${c.id}`}>{c.name}</h2>
+              <p>{c.idea}</p>
+              <div class="sizes" aria-label="Favicon en 16, 32 y 64 píxeles">
+                <span class="fav fav--16"><svg viewBox={c.vb ?? "0 0 48 48"} aria-hidden="true" set:html={c.mark} /></span>
+                <span class="fav fav--32"><svg viewBox={c.vb ?? "0 0 48 48"} aria-hidden="true" set:html={c.mark} /></span>
+                <span class="fav fav--64"><svg viewBox={c.vb ?? "0 0 48 48"} aria-hidden="true" set:html={c.mark} /></span>
+              </div>
+              <div class="navbar" aria-hidden="true">
+                <span class="lockup"><svg viewBox={c.vb ?? "0 0 48 48"} set:html={c.mark} /><span class={`word ${c.wordClass}`}>{c.word}</span></span>
+                <span class="btnish">Escríbeme</span>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>
