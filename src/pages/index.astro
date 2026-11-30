@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import ChatDemo from '../components/ChatDemo.astro';
-import { contact, brand, services, steps, faq, timeline, experience } from '../data/site';
+import { contact, brand, services, steps, faq, timeline, experience, team } from '../data/site';
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
 const description = 'Chatbots, automatizaciones, agentes de IA y sistemas web a la medida para pymes. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
@@ -39,7 +39,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
           <a href="#proceso">Cómo trabajamos</a>
           <a href="#preguntas">Preguntas</a>
         </nav>
-        <a class="btn btn--primary btn--sm nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbeme</a>
+        <a class="btn btn--primary btn--sm nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos</a>
       </div>
     </header>
 
@@ -57,7 +57,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
           <h1>Software a medida,<br /> a precio de pyme</h1>
           <p class="hero__lead">Construido con IA y revisado línea por línea por un desarrollador senior.</p>
           <div class="actions actions--center">
-            <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+            <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
             <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
           </div>
         </div>
@@ -77,7 +77,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Experiencia, en texto -->
       <section class="exp" aria-label="Experiencia">
         <div class="container exp__inner">
-          <p class="exp__label">Experiencia construyendo software en</p>
+          <p class="exp__label">Nuestro equipo ha construido software en</p>
           <ul class="exp__list">
             {experience.map((e) => <li>{e}</li>)}
           </ul>
@@ -102,7 +102,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
             </li>
             <li class="pillar">
               <h3>Hablas con quien lo construye</h3>
-              <p>Sin intermediarios ni vendedores. Empezamos por un proceso y crecemos contigo.</p>
+              <p>Sin intermediarios ni vendedores: hablas directo con el equipo técnico. Empezamos por un proceso y crecemos contigo.</p>
             </li>
           </ul>
         </div>
@@ -112,7 +112,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <section id="servicios" class="services" aria-labelledby="services-h">
         <div class="container">
           <div class="head head--center">
-            <h2 id="services-h">Lo que puedo resolverte</h2>
+            <h2 id="services-h">Lo que podemos resolverte</h2>
             <p class="head__lead">Precios de referencia en dólares. Cada propuesta se ajusta a tu caso.</p>
           </div>
 
@@ -204,27 +204,27 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         </div>
       </section>
 
-      <!-- Quién está detrás -->
-      <section class="about" aria-labelledby="about-h">
+      <!-- El equipo -->
+      <section class="team" aria-labelledby="team-h">
         <div class="container">
-          <div class="about__card">
-            <figure class="about__photo" data-slot="fabian" data-alt="Foto de Fabián Valencia trabajando, luz natural">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Backlit_keyboard.jpg/1280px-Backlit_keyboard.jpg"
-                srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Backlit_keyboard.jpg/960px-Backlit_keyboard.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Backlit_keyboard.jpg/1280px-Backlit_keyboard.jpg 1280w"
-                sizes="(min-width: 60rem) 40vw, 100vw"
-                width="4357" height="2451" alt="" loading="lazy" style="object-position: 50% 60%" />
-            </figure>
-            <div class="about__text">
-              <h2 id="about-h">Hola, soy Fabián Valencia</h2>
-              <p class="about__lead">Tech Lead con ocho años construyendo software para empresas de pagos, retail y marketing. Uso IA para trabajar más rápido, pero cada proyecto pasa por mis manos: lo reviso, lo pruebo y respondo por él.</p>
+          <div class="team__card">
+            <div class="team__intro">
+              <h2 id="team-h">Un equipo completo detrás de tu proyecto</h2>
+              <p class="team__lead">Desarrolladores, especialistas en IA y un líder técnico senior. Tú tienes un solo contacto; detrás, cada parte la hace quien mejor la sabe hacer.</p>
               <dl class="figures">
-                <div><dt>8 años</dt><dd>construyendo software</dd></div>
+                <div><dt>8+ años</dt><dd>de experiencia construyendo software</dd></div>
                 <div><dt>3 semanas a 1&nbsp;hora</dt><dd>reportes automatizados con IA para un cliente empresarial</dd></div>
                 <div><dt>100%</dt><dd>de cumplimiento de marca en anuncios generados con IA</dd></div>
               </dl>
-              <a class="link" href={contact.linkedinUrl} target="_blank" rel="noopener">Ver mi LinkedIn</a>
             </div>
+            <ul class="roles">
+              {team.map((r) => (
+                <li class={`role${r.key ? ' role--key' : ''}`}>
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -250,10 +250,10 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <section class="close" aria-labelledby="close-h">
         <div class="container">
           <div class="close__card">
-            <h2 id="close-h">Cuéntame qué te quita tiempo</h2>
-            <p class="close__lead">Escríbeme por WhatsApp o agenda una llamada gratis de 30 minutos.</p>
+            <h2 id="close-h">Cuéntanos qué te quita tiempo</h2>
+            <p class="close__lead">Escríbenos por WhatsApp o agenda una llamada gratis de 30 minutos.</p>
             <div class="actions actions--center">
-              <a class="btn btn--light" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+              <a class="btn btn--light" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
               <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
             </div>
             <p class="close__facts">
@@ -269,8 +269,8 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <div class="container footer__inner">
         <Logo size={40} />
         <p class="footer__slogan">{brand.slogan}</p>
-        <p class="footer__meta">© {year} Automatiza, Ecuador. <a href={contact.linkedinUrl} target="_blank" rel="noopener">LinkedIn</a></p>
-        <p class="footer__credits">Fotografías: <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg">Thecommondesk</a> (CC BY-SA 4.0) y <a href="https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg">Colin</a> (CC BY-SA 4.0), Wikimedia Commons.</p>
+        <p class="footer__meta">© {year} Automatiza, Ecuador.</p>
+        <p class="footer__credits">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg">Thecommondesk</a> (CC BY-SA 4.0), Wikimedia Commons.</p>
       </div>
     </footer>
 

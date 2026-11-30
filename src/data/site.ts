@@ -1,14 +1,13 @@
 // Todo el contenido editable de la página vive aquí: contactos, precios, textos.
 
 const whatsappNumber = '593961663493';
-const whatsappText = 'Hola Fabián, quiero automatizar algo en mi negocio.';
+const whatsappText = 'Hola Automatiza, quiero automatizar algo en mi negocio.';
 
 export const contact = {
   whatsappDisplay: '096 166 3493',
   whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`,
   calendlyUrl: 'https://calendly.com/fabianmvr/30min',
   email: 'hola@automatiza.ec',
-  linkedinUrl: 'https://www.linkedin.com/in/fabianvalencia',
 };
 
 export const brand = {
@@ -49,17 +48,17 @@ export const steps = [
   { title: 'Conversamos', text: '30 minutos gratis para entender qué te quita tiempo.' },
   { title: 'Propuesta clara', text: 'En 48 horas recibes alcance, precio y tiempos.' },
   { title: 'Construcción', text: 'Avances cada semana que puedes ver y probar.' },
-  { title: 'Entrega y soporte', text: 'Te enseño a usarlo y te acompaño después del lanzamiento.' },
+  { title: 'Entrega y soporte', text: 'Te enseñamos a usarlo y te acompañamos después del lanzamiento.' },
 ];
 
 export const faq = [
   {
     q: '¿El código lo escribe una IA? ¿Es confiable?',
-    a: 'La IA me ayuda a escribir más rápido, pero no decide nada sola. Reviso cada línea, la pruebo con tus casos reales y respondo por ella como si la hubiera escrito a mano.',
+    a: 'La IA nos ayuda a escribir más rápido, pero no decide nada sola. Un desarrollador senior revisa cada línea, la probamos con tus casos reales y respondemos por ella como si la hubiéramos escrito a mano.',
   },
   {
-    q: 'No sé nada de tecnología, ¿puedo trabajar contigo?',
-    a: 'Sí, de eso se trata. Tú me cuentas cómo funciona tu negocio; yo me encargo de la parte técnica y te la explico sin palabras raras.',
+    q: 'No sé nada de tecnología, ¿puedo trabajar con ustedes?',
+    a: 'Sí, de eso se trata. Tú nos cuentas cómo funciona tu negocio; nosotros nos encargamos de la parte técnica y te la explicamos sin palabras raras.',
   },
   {
     q: '¿Cuánto tiempo toma un proyecto?',
@@ -67,15 +66,15 @@ export const faq = [
   },
   {
     q: '¿Qué pasa si algo falla después de la entrega?',
-    a: 'No desaparezco. Te acompaño después del lanzamiento y, si lo necesitas, puedes contratar mantenimiento mensual para que todo siga funcionando.',
+    a: 'No desaparecemos. Te acompañamos después del lanzamiento y, si lo necesitas, puedes contratar mantenimiento mensual para que todo siga funcionando.',
   },
   {
     q: '¿Hay costos mensuales?',
-    a: 'Solo si tu solución los necesita: el servidor, el uso de la IA de un chatbot o el mantenimiento. Te los muestro desde la propuesta, sin sorpresas.',
+    a: 'Solo si tu solución los necesita: el servidor, el uso de la IA de un chatbot o el mantenimiento. Te los mostramos desde la propuesta, sin sorpresas.',
   },
   {
-    q: '¿Trabajas solo en Ecuador?',
-    a: 'Estoy en Ecuador y atiendo negocios de todo el país. Como trabajamos por videollamada y WhatsApp, también puedo ayudarte si estás en otro lugar.',
+    q: '¿Trabajan solo en Ecuador?',
+    a: 'Estamos en Ecuador y atendemos negocios de todo el país. Como trabajamos por videollamada y WhatsApp, también podemos ayudarte si estás en otro lugar.',
   },
 ];
 
@@ -148,3 +147,11 @@ export const timeline = [
 ] as const;
 
 export const experience = ['Kushki', 'Tango Code', 'Slydeck', 'Confiteca', 'Webcreek'];
+
+// Roles del equipo (sin nombres por ahora). `key` resalta la revisión senior.
+export const team = [
+  { title: 'Líder técnico senior', text: 'Revisa cada línea antes de que llegue a tu negocio y responde por la calidad.', key: true },
+  { title: 'Desarrollo full stack', text: 'Construye tus sistemas web, integraciones y paneles.' },
+  { title: 'IA y automatización', text: 'Diseña los chatbots, agentes y flujos que trabajan por ti.' },
+  { title: 'Acompañamiento', text: 'Te explica cada avance, te capacita y te atiende después de la entrega.' },
+];
