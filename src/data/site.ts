@@ -137,14 +137,17 @@ export const chatScenarios: ChatScenario[] = [
   },
 ];
 
-// Línea de tiempo bajo la demo: cómo llega una solución a tu negocio.
-export const timeline = [
-  { label: 'Nos cuentas tu proceso', state: 'done' },
-  { label: 'La IA propone', state: 'done' },
-  { label: 'Un senior revisa', state: 'current' },
-  { label: 'Probamos con tus casos', state: 'next' },
-  { label: 'En vivo', state: 'next' },
-] as const;
+// Lo que construimos (franja bajo la escena del hero).
+export const capabilities = [
+  'Sistemas web a la medida',
+  'Apps para iOS y Android',
+  'Tiendas en línea',
+  'Portales para clientes',
+  'Facturación electrónica SRI',
+  'Integraciones y APIs',
+  'Automatizaciones',
+  'Chatbots y agentes de IA',
+];
 
 export const experience = ['Kushki', 'Tango Code', 'Slydeck', 'Confiteca', 'Webcreek'];
 

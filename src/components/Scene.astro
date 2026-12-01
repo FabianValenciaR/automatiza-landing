@@ -1,0 +1,156 @@
+---
+// Escenas ilustradas y animadas. Cada una avanza por pasos (s1, s2, ...) que pone el script de index.astro.
+// Sin JS o con "reducir movimiento", se ve la escena completa y quieta.
+interface Props {
+  kind: 'chat' | 'invoices' | 'agent' | 'dash' | 'speed' | 'review' | 'direct' | 'talk' | 'proposal' | 'build' | 'live';
+}
+const { kind } = Astro.props;
+const check = '<svg class="sc-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+---
+{kind === 'chat' && (
+  <div class="sc sc-chat" data-scene="7" aria-hidden="true">
+    <div class="sc-phone">
+      <div class="sc-phone__bar"><span class="sc-av"></span>Tu negocio</div>
+      <div class="sc-phone__body">
+        <span class="sc-b sc-b--in a1">¿Atienden el sábado?</span>
+        <div class="sc-stack">
+          <span class="sc-b sc-b--out a3">Sí, de 9:00 a 13:00. ¿Te agendo?</span>
+          <span class="sc-typing"><i></i><i></i><i></i></span>
+        </div>
+        <span class="sc-b sc-b--in a4">Sí, a las 10</span>
+      </div>
+    </div>
+    <svg class="sc-link" viewBox="0 0 60 24" aria-hidden="true"><path pathLength="1" d="M2 18 C 20 2, 40 2, 56 14" /></svg>
+    <div class="sc-cal">
+      <div class="sc-cal__head"><span>Sábado</span><span class="sc-cal__muted">Agenda</span></div>
+      <span class="sc-cal__slot">9:00</span>
+      <div class="sc-stack">
+        <span class="sc-cal__slot">10:00</span>
+        <span class="sc-cal__slot sc-cal__slot--hit a5">10:00 · Cita</span>
+      </div>
+      <span class="sc-cal__slot">11:00</span>
+      <span class="sc-pill a6"><Fragment set:html={check} />Cita creada</span>
+    </div>
+  </div>
+)}
+
+{kind === 'invoices' && (
+  <div class="sc sc-inv" data-scene="8" aria-hidden="true">
+    <div class="sc-pile">
+      <span class="sc-paper sc-paper--back1"></span>
+      <span class="sc-paper sc-paper--back2"></span>
+      {[5, 3, 1].map((n) => (
+        <span class={`sc-paper sc-fly f${n}`}><i style="--w: 70%"></i><i style="--w: 50%"></i><i style="--w: 60%"></i><b>$</b></span>
+      ))}
+    </div>
+    <div class="sc-sheet">
+      <div class="sc-row sc-row--head"><span>Factura</span><span>Total</span><span>Estado</span></div>
+      <div class="sc-row r2"><span>001-245</span><span>$120</span><span class="sc-ok"><Fragment set:html={check} />Lista</span></div>
+      <div class="sc-row r4"><span>001-246</span><span>$85</span><span class="sc-ok"><Fragment set:html={check} />Lista</span></div>
+      <div class="sc-row r6"><span>001-247</span><span>$240</span><span class="sc-ok"><Fragment set:html={check} />Lista</span></div>
+    </div>
+    <span class="sc-count a7">3 facturas en Excel</span>
+  </div>
+)}
+
+{kind === 'agent' && (
+  <div class="sc sc-agent" data-scene="7" aria-hidden="true">
+    <div class="sc-doc">
+      <div class="sc-doc__title"><span class="sc-file"></span>solicitud.pdf</div>
+      <i style="--w: 90%"></i><i style="--w: 75%"></i>
+      <span class="sc-field a2">Negocio: Ferretería de ejemplo</span>
+      <i style="--w: 82%"></i>
+      <span class="sc-field a3">Presupuesto: $2.400</span>
+      <i style="--w: 60%"></i>
+      <span class="sc-scan"></span>
+    </div>
+    <div class="sc-bins">
+      <div class="sc-bin sc-bin--hit"><span>Prioridad alta</span><small class="a6">Respuesta enviada</small></div>
+      <div class="sc-bin"><span>Media</span></div>
+      <div class="sc-bin"><span>Baja</span></div>
+    </div>
+    <span class="sc-tag"><Fragment set:html={check} />Calificado</span>
+  </div>
+)}
+
+{kind === 'dash' && (
+  <div class="sc sc-dash" data-scene="7" aria-hidden="true">
+    <div class="sc-win">
+      <div class="sc-win__bar"><i></i><i></i><i></i><span>tunegocio.app</span></div>
+      <div class="sc-win__body">
+        <div class="sc-side"><i class="is-active"></i><i></i><i></i><i></i></div>
+        <div class="sc-main">
+          <div class="sc-kpi a1"><small>Ventas hoy</small><strong>$1.280</strong></div>
+          <div class="sc-kpi a2"><small>Citas</small><strong>14</strong></div>
+          <div class="sc-chart">
+            {[0.35, 0.55, 0.45, 0.7, 0.6, 0.85, 0.75].map((h) => <span class="sc-bar" style={`--h: ${h}`}></span>)}
+            <svg class="sc-line" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 32 L18 24 L34 27 L50 15 L66 19 L82 8 L98 11" /></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="sc-toast a6"><span class="sc-dot"></span>Nuevo pedido #1042</span>
+  </div>
+)}
+
+{kind === 'speed' && (
+  <div class="sc sc-art sc-speed" data-scene="5" data-ms="800" aria-hidden="true">
+    <div class="sc-race"><span class="sc-race__lbl">Antes</span><span class="sc-race__track"><span class="sc-race__bar sc-race__bar--old"></span></span><span class="sc-race__val a2">Meses</span></div>
+    <div class="sc-race"><span class="sc-race__lbl">Ahora</span><span class="sc-race__track"><span class="sc-race__bar sc-race__bar--new"></span></span><span class="sc-race__val sc-race__val--new a4">Semanas</span></div>
+  </div>
+)}
+
+{kind === 'review' && (
+  <div class="sc sc-art sc-review" data-scene="7" data-ms="700" aria-hidden="true">
+    <div class="sc-code">
+      <span class="sc-hl"></span>
+      {[78, 56, 68, 44].map((w, i) => (
+        <div class="sc-code__ln"><i style={`--w: ${w}%`}></i><span class={`sc-chk a${i + 1}`}><Fragment set:html={check} /></span></div>
+      ))}
+    </div>
+    <span class="sc-approved a6"><Fragment set:html={check} />Aprobado</span>
+  </div>
+)}
+
+{kind === 'direct' && (
+  <div class="sc sc-art sc-direct" data-scene="6" data-ms="900" aria-hidden="true">
+    <span class="sc-b sc-b--in sc-direct__q a1">¿Podemos agregar pagos?</span>
+    <div class="sc-direct__row">
+      <span class="sc-node"><span class="sc-face"></span>Tú</span>
+      <span class="sc-wire"><span class="sc-pulse"></span></span>
+      <span class="sc-node"><span class="sc-faces"><i></i><i></i><i></i></span>Equipo</span>
+    </div>
+    <span class="sc-b sc-b--out sc-direct__a a3">Sí, el viernes lo pruebas.</span>
+  </div>
+)}
+
+{kind === 'talk' && (
+  <div class="sc sc-art sc-step-art sc-talk" data-scene="3" data-ms="450" data-once aria-hidden="true">
+    <span class="sc-b sc-b--in a1"><i style="--w: 5em"></i><i style="--w: 3.4em"></i></span>
+    <span class="sc-b sc-b--out a2"><i style="--w: 4.2em"></i></span>
+    <span class="sc-b sc-b--in a3"><i style="--w: 2.6em"></i></span>
+  </div>
+)}
+
+{kind === 'proposal' && (
+  <div class="sc sc-art sc-step-art sc-proposal" data-scene="3" data-ms="450" data-once aria-hidden="true">
+    <div class="sc-sheetdoc"><i style="--w: 80%"></i><i style="--w: 60%"></i><i style="--w: 70%"></i><i style="--w: 45%"></i></div>
+    <span class="sc-stamp a2">$</span>
+    <span class="sc-clock a3">48 h</span>
+  </div>
+)}
+
+{kind === 'build' && (
+  <div class="sc sc-art sc-step-art sc-build" data-scene="4" data-ms="350" data-once aria-hidden="true">
+    {[0.35, 0.55, 0.78, 1].map((h, i) => (
+      <span class="sc-week"><span class={`sc-week__bar a${i + 1}`} style={`--h: ${h}`}></span><small>S{i + 1}</small></span>
+    ))}
+  </div>
+)}
+
+{kind === 'live' && (
+  <div class="sc sc-art sc-step-art sc-live" data-scene="2" data-ms="500" data-once aria-hidden="true">
+    <span class="sc-switch"><span class="sc-knob"></span></span>
+    <span class="sc-live__lbl a2"><span class="sc-dot"></span>En vivo</span>
+  </div>
+)}

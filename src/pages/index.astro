@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import ChatDemo from '../components/ChatDemo.astro';
-import { contact, brand, services, steps, faq, timeline, experience, team } from '../data/site';
+import Showcase from '../components/Showcase.astro';
+import Scene from '../components/Scene.astro';
+import '../styles/scenes.css';
+import '../styles/showcase.css';
+import { contact, brand, services, steps, faq, capabilities, experience, team } from '../data/site';
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
-const description = 'Chatbots, automatizaciones, agentes de IA y sistemas web a la medida para pymes. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
+const description = 'Agencia de software a la medida para pymes en Ecuador: sistemas web, apps móviles, tiendas en línea, integraciones, automatizaciones e IA. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
 const year = new Date().getFullYear();
 const [chatbot, automations, agents, web] = services;
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -24,6 +27,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
     <meta property="og:url" content="https://automatiza.ec/" />
     <meta property="og:locale" content="es_EC" />
     <meta name="theme-color" content="#fcf8ee" />
+    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
@@ -55,22 +59,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         <div class="container hero__content">
           <span class="hero__mark" aria-hidden="true"><Logo size={54} withWordmark={false} centered /></span>
           <h1>Software a medida,<br /> a precio de pyme</h1>
-          <p class="hero__lead">Construido con IA y revisado línea por línea por un desarrollador senior.</p>
+          <p class="hero__lead">Creamos el sistema web o la app móvil que tu negocio necesita, de la idea a producción. Construido con IA y revisado línea por línea por un desarrollador senior.</p>
           <div class="actions actions--center">
             <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
             <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
           </div>
         </div>
         <div class="container hero__product">
-          <ChatDemo />
-          <ol class="timeline" aria-label="Cómo llega una solución a tu negocio">
-            {timeline.map((t) => (
-              <li class={`timeline__step timeline__step--${t.state}`}>
-                <span class="timeline__dot" aria-hidden="true"></span>
-                {t.label}
-              </li>
-            ))}
-          </ol>
+          <Showcase caps={capabilities} />
         </div>
       </section>
 
@@ -79,7 +75,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         <div class="container exp__inner">
           <p class="exp__label">Nuestro equipo ha construido software en</p>
           <ul class="exp__list">
-            {experience.map((e) => <li>{e}</li>)}
+            {experience.map((e, i) => <li data-reveal style={`--d: ${i}`}>{e}</li>)}
           </ul>
         </div>
       </section>
@@ -87,20 +83,23 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Por qué ahora sí es posible -->
       <section class="why" aria-labelledby="why-h">
         <div class="container">
-          <div class="head head--center">
+          <div class="head head--center" data-reveal>
             <h2 id="why-h">Por qué ahora sí es posible</h2>
             <p class="head__lead">Lo que antes solo podían pagar las grandes empresas, ahora está al alcance de tu negocio.</p>
           </div>
           <ul class="pillars">
-            <li class="pillar">
+            <li class="pillar" data-reveal>
+              <Scene kind="speed" />
               <h3>La IA acelera el trabajo</h3>
               <p>Lo que antes tomaba meses hoy toma semanas, y ese ahorro se refleja en tu precio.</p>
             </li>
-            <li class="pillar pillar--key">
+            <li class="pillar pillar--key" data-reveal style="--d: 1">
+              <Scene kind="review" />
               <h3>Un senior revisa cada línea</h3>
               <p>La IA propone, la experiencia decide. Nada llega a tu negocio sin revisión, pruebas y criterio humano.</p>
             </li>
-            <li class="pillar">
+            <li class="pillar" data-reveal style="--d: 2">
+              <Scene kind="direct" />
               <h3>Hablas con quien lo construye</h3>
               <p>Sin intermediarios ni vendedores: hablas directo con el equipo técnico. Empezamos por un proceso y crecemos contigo.</p>
             </li>
@@ -111,21 +110,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Servicios: bento con paneles de color -->
       <section id="servicios" class="services" aria-labelledby="services-h">
         <div class="container">
-          <div class="head head--center">
+          <div class="head head--center" data-reveal>
             <h2 id="services-h">Lo que podemos resolverte</h2>
             <p class="head__lead">Precios de referencia en dólares. Cada propuesta se ajusta a tu caso.</p>
           </div>
 
           <div class="bento">
-            <article class="card card--mint">
-              <div class="card__visual" aria-hidden="true">
-                <div class="mini-chat">
-                  <span class="mini-msg mini-msg--in">¿Atienden el sábado?</span>
-                  <span class="mini-msg mini-msg--out">Sí, de 9:00 a 13:00. ¿Te agendo?</span>
-                  <span class="mini-msg mini-msg--in">Sí, a las 10</span>
-                  <span class="mini-pill">Cita creada</span>
-                </div>
-              </div>
+            <article class="card card--mint" data-reveal style="--d: 0">
+              <div class="card__visual"><Scene kind="chat" /></div>
               <div class="card__text">
                 <h3>{chatbot.title}</h3>
                 <p>{chatbot.text}</p>
@@ -134,15 +126,8 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               </div>
             </article>
 
-            <article class="card card--forest">
-              <div class="card__visual" aria-hidden="true">
-                <div class="mini-table">
-                  <div class="mini-row mini-row--head"><span>Factura</span><span>Cliente</span><span>Estado</span></div>
-                  <div class="mini-row"><span>001-245</span><span>Ejemplo S.A.</span><span class="ok">Procesada</span></div>
-                  <div class="mini-row"><span>001-246</span><span>Ejemplo Cía.</span><span class="ok">Procesada</span></div>
-                  <div class="mini-row"><span>001-247</span><span>Ejemplo Ltda.</span><span class="wait">En cola</span></div>
-                </div>
-              </div>
+            <article class="card card--forest" data-reveal style="--d: 1">
+              <div class="card__visual"><Scene kind="invoices" /></div>
               <div class="card__text">
                 <h3>{automations.title}</h3>
                 <p>{automations.text}</p>
@@ -150,17 +135,8 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               </div>
             </article>
 
-            <article class="card card--sand">
-              <div class="card__visual" aria-hidden="true">
-                <div class="mini-doc">
-                  <div class="mini-doc__file"><span class="mini-doc__icon"></span><span>solicitud_cliente.pdf</span></div>
-                  <div class="mini-doc__arrow"></div>
-                  <div class="mini-doc__result">
-                    <span>Cliente calificado</span>
-                    <span class="mini-pill mini-pill--dark">Prioridad alta</span>
-                  </div>
-                </div>
-              </div>
+            <article class="card card--sand" data-reveal style="--d: 0">
+              <div class="card__visual"><Scene kind="agent" /></div>
               <div class="card__text">
                 <h3>{agents.title}</h3>
                 <p>{agents.text}</p>
@@ -168,14 +144,8 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               </div>
             </article>
 
-            <article class="card card--ink">
-              <div class="card__visual" aria-hidden="true">
-                <div class="mini-dash">
-                  <div class="mini-dash__row"><span>Inventario</span><span class="mini-bar" style="--v: 0.82"></span></div>
-                  <div class="mini-dash__row"><span>Citas de hoy</span><span class="mini-bar" style="--v: 0.55"></span></div>
-                  <div class="mini-dash__row"><span>Pedidos</span><span class="mini-bar" style="--v: 0.68"></span></div>
-                </div>
-              </div>
+            <article class="card card--ink" data-reveal style="--d: 1">
+              <div class="card__visual"><Scene kind="dash" /></div>
               <div class="card__text">
                 <h3>{web.title}</h3>
                 <p>{web.text}</p>
@@ -189,12 +159,14 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Proceso -->
       <section id="proceso" class="process" aria-labelledby="process-h">
         <div class="container">
-          <div class="head head--center">
+          <div class="head head--center" data-reveal>
             <h2 id="process-h">Así trabajamos</h2>
           </div>
           <ol class="steps">
+            <li class="steps__track" aria-hidden="true"></li>
             {steps.map((s, i) => (
-              <li class="step">
+              <li class="step" data-reveal style={`--d: ${i}`}>
+                <Scene kind={(['talk', 'proposal', 'build', 'live'] as const)[i]} />
                 <span class="step__num" aria-hidden="true">{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -207,7 +179,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- El equipo -->
       <section class="team" aria-labelledby="team-h">
         <div class="container">
-          <div class="team__card">
+          <div class="team__card" data-reveal>
             <div class="team__intro">
               <h2 id="team-h">Un equipo completo detrás de tu proyecto</h2>
               <p class="team__lead">Desarrolladores, especialistas en IA y un líder técnico senior. Tú tienes un solo contacto; detrás, cada parte la hace quien mejor la sabe hacer.</p>
@@ -232,12 +204,12 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Preguntas frecuentes -->
       <section id="preguntas" class="faq" aria-labelledby="faq-h">
         <div class="container faq__inner">
-          <div class="head head--center">
+          <div class="head head--center" data-reveal>
             <h2 id="faq-h">Preguntas frecuentes</h2>
           </div>
           <div class="faq__list">
-            {faq.map((f) => (
-              <details class="qa">
+            {faq.map((f, i) => (
+              <details class="qa" data-reveal style={`--d: ${i}`}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
@@ -249,7 +221,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       <!-- Cierre -->
       <section class="close" aria-labelledby="close-h">
         <div class="container">
-          <div class="close__card">
+          <div class="close__card" data-reveal data-loop>
             <h2 id="close-h">Cuéntanos qué te quita tiempo</h2>
             <p class="close__lead">Escríbenos por WhatsApp o agenda una llamada gratis de 30 minutos.</p>
             <div class="actions actions--center">
@@ -274,6 +246,142 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
       </div>
     </footer>
 
+    <script is:inline>
+      const M = document.documentElement.classList.contains('motion');
+
+      // Enlaces internos (menú, pie, botones): desplazamiento suave con aceleración, más largo si la sección está lejos.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        let raf = 0;
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        // El destino se recalcula en cada cuadro: si algo cambia de tamaño en el camino, igual llega exacto.
+        const glide = (target) => {
+          cancelAnimationFrame(raf);
+          const from = scrollY, dur = Math.min(1100, Math.max(500, Math.abs(target() - from) * 0.35)), t0 = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - t0) / dur);
+            scrollTo(0, from + (target() - from) * ease(t));
+            if (t < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        };
+        // Si el usuario mueve la rueda o toca la pantalla, se detiene y no pelea con él.
+        ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(raf), { passive: true }));
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest('a[href^="#"]');
+          if (!a || a.classList.contains('skip') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          const id = a.getAttribute('href');
+          const el = id === '#' ? document.body : document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          const max = () => document.documentElement.scrollHeight - innerHeight;
+          glide(() => Math.min(max(), Math.max(0, el.getBoundingClientRect().top + scrollY - pad)));
+          history.pushState(null, '', id);
+          // Lectores de pantalla y teclado: el foco pasa a la sección sin otro salto.
+          if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+          el.focus({ preventScroll: true });
+        });
+      }
+
+      // Escenas ilustradas: avanzan por pasos (s1, s2...) mientras están en pantalla.
+      // Las del hero (_chain) no se repiten: al terminar pasan a la siguiente.
+      const setStep = (sc, k) => { for (let i = 1; i <= sc._n; i++) sc.classList.toggle('s' + i, i <= k); };
+      const pause = (sc) => { clearInterval(sc._t); sc._t = null; sc.classList.remove('is-playing'); };
+      const play = (sc) => {
+        if (sc._t) return;
+        sc.classList.add('is-playing');
+        sc._t = setInterval(() => {
+          sc._s++;
+          if (sc._s > sc._n + (sc._once ? 0 : sc._hold)) {
+            if (sc._once) { clearInterval(sc._t); return; }
+            if (sc._chain) { pause(sc); sc._chain(); return; }
+            sc._s = 0;
+          }
+          setStep(sc, Math.min(sc._s, sc._n));
+        }, sc._ms);
+      };
+      const scenes = document.querySelectorAll('[data-scene]');
+      scenes.forEach((sc) => { sc._n = +sc.dataset.scene; sc._ms = +(sc.dataset.ms || 900); sc._hold = +(sc.dataset.hold || 3); sc._once = sc.hasAttribute('data-once'); sc._s = 0; });
+
+      // Hero: un ejemplo por tipo de proyecto. Las pastillas marcan cuál se ve y permiten saltar.
+      const stage = document.querySelector('.shw-stage');
+      if (stage) {
+        const slides = [...stage.querySelectorAll('.shw')];
+        const capsEl = document.querySelector('.caps');
+        const caps = [...capsEl.querySelectorAll('[data-slide]')];
+        let cur = 0, onScreen = false, hover = false;
+        const running = () => M && onScreen && !hover;
+        const sync = () => {
+          running() ? play(slides[cur]) : pause(slides[cur]);
+          capsEl.classList.toggle('is-paused', !running());
+        };
+        const go = (k) => {
+          pause(slides[cur]);
+          slides[cur].classList.remove('is-current');
+          cur = (k + slides.length) % slides.length;
+          const sc = slides[cur];
+          sc.classList.add('is-current');
+          caps.forEach((c) => {
+            const on = +c.dataset.slide === cur;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on);
+            c.classList.remove('is-timing');
+            if (M && on) { c.style.setProperty('--dur', (sc._n + sc._hold + 1) * sc._ms + 'ms'); void c.offsetWidth; c.classList.add('is-timing'); }
+          });
+          if (M) { sc._s = 0; setStep(sc, 0); sync(); }
+          // Si las pastillas no caben (celular), centra la activa sin mover la página.
+          const first = caps.find((c) => +c.dataset.slide === cur);
+          if (first && capsEl.scrollWidth > capsEl.clientWidth) {
+            const r = first.getBoundingClientRect(), box = capsEl.getBoundingClientRect();
+            capsEl.scrollTo({ left: capsEl.scrollLeft + r.left - box.left - (box.width - r.width) / 2, behavior: M ? 'smooth' : 'auto' });
+          }
+        };
+        slides.forEach((sc) => { sc._chain = () => go(cur + 1); });
+        caps.forEach((c) => c.addEventListener('click', () => go(+c.dataset.slide)));
+        if (M) {
+          new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(stage);
+          stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+          stage.addEventListener('pointerleave', () => { hover = false; sync(); });
+          go(0);
+        }
+      }
+
+      // Animaciones al entrar en pantalla. Sin JS todo queda visible.
+      if (M) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            const loop = e.target.hasAttribute('data-loop');
+            if (e.isIntersecting) { e.target.classList.add('is-in'); if (!loop) io.unobserve(e.target); }
+            if (loop) e.target.classList.toggle('is-playing', e.isIntersecting);
+          }
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+        const so = new IntersectionObserver((entries) => {
+          for (const e of entries) e.isIntersecting ? play(e.target) : pause(e.target);
+        }, { threshold: 0.35 });
+        scenes.forEach((sc) => { if (!sc._once && !sc._chain) so.observe(sc); });
+
+        // Proceso: la barra avanza con el scroll y cada paso se enciende al llegar.
+        const stepsEl = document.querySelector('.steps');
+        const stepEls = [...document.querySelectorAll('.step')];
+        let ticking = false;
+        const onScroll = () => {
+          ticking = false;
+          const vh = innerHeight;
+          const r = stepsEl.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.45)));
+          stepsEl.style.setProperty('--p', p.toFixed(3));
+          const cols = getComputedStyle(stepsEl).gridTemplateColumns.split(' ').length;
+          stepEls.forEach((st, i) => {
+            const on = cols >= 4 ? p >= (i + 0.6) / stepEls.length : st.getBoundingClientRect().top < vh * 0.75;
+            if (on && !st.classList.contains('lit')) { st.classList.add('lit'); play(st.querySelector('[data-scene]')); }
+          });
+        };
+        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        onScroll();
+      }
+    </script>
     <script is:inline>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   </body>

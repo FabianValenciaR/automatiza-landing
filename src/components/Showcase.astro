@@ -1,0 +1,472 @@
+---
+// Escenas del hero: un ejemplo por tipo de proyecto. Cuando termina uno, pasa al siguiente (script en index.astro).
+// Las pastillas de abajo muestran cuál se está viendo y permiten saltar a otro. Datos ilustrativos.
+interface Props { caps: string[] }
+const { caps } = Astro.props;
+
+// Qué escena muestra cada pastilla. Las que aún no tienen escena quedan como texto.
+const slideFor: Record<string, number> = {
+  'Sistemas web a la medida': 0,
+  'Apps para iOS y Android': 0,
+  'Tiendas en línea': 1,
+  'Portales para clientes': 2,
+  'Facturación electrónica SRI': 3,
+  'Integraciones y APIs': 4,
+  'Automatizaciones': 5,
+  'Chatbots y agentes de IA': 6,
+};
+
+const check = '<svg class="sc-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+const rows = [
+  { id: '#1042', who: 'Carlos R.', ch: 'Web', total: '$120,00', st: 'Entregado', tone: 'ok' },
+  { id: '#1041', who: 'Ana T.', ch: 'WhatsApp', total: '$45,50', st: 'En camino', tone: 'go' },
+  { id: '#1040', who: 'Luis M.', ch: 'Local', total: '$210,00', st: 'Entregado', tone: 'ok' },
+  { id: '#1039', who: 'Rosa V.', ch: 'Web', total: '$64,20', st: 'Entregado', tone: 'ok' },
+];
+const products = [
+  { name: 'Café en grano 1 kg', price: '$16,50', tone: 'oklch(52% 0.07 55)', hit: true },
+  { name: 'Café molido 500 g', price: '$9,00', tone: 'oklch(74% 0.07 65)' },
+  { name: 'Chocolate 70%', price: '$4,80', tone: 'oklch(40% 0.05 40)' },
+  { name: 'Taza de cerámica', price: '$12,00', tone: 'oklch(86% 0.05 160)' },
+];
+const invoices = [
+  { id: '001-312', date: '28 nov', total: '$250,00', hit: true },
+  { id: '001-309', date: '20 nov', total: '$230,00' },
+  { id: '001-301', date: '8 nov', total: '$412,80', paid: true },
+  { id: '001-295', date: '30 oct', total: '$96,40', paid: true },
+  { id: '001-288', date: '22 oct', total: '$185,00', paid: true },
+  { id: '001-280', date: '15 oct', total: '$320,50', paid: true },
+];
+const nodes = [
+  { pos: 'bank', step: 1, ic: 'B', name: 'Banco', event: 'Transferencia de $345,00', tone: 'oklch(45% 0.1 250)' },
+  { pos: 'acct', step: 3, ic: 'C', name: 'Contabilidad', event: 'Asiento #1284 creado', tone: 'oklch(50% 0.09 300)' },
+  { pos: 'wa', step: 4, ic: 'W', name: 'WhatsApp', event: 'Recibo enviado al cliente', tone: 'oklch(62% 0.16 150)' },
+  { pos: 'shop', step: 5, ic: 'T', name: 'Tienda en línea', event: 'Stock sincronizado', tone: 'oklch(60% 0.12 55)' },
+];
+const log = [
+  { step: 2, text: 'Pago conciliado con la factura 001-002-845', time: '10:31:02' },
+  { step: 3, text: 'Asiento contable registrado', time: '10:31:03' },
+  { step: 4, text: 'Recibo enviado por WhatsApp', time: '10:31:03' },
+  { step: 5, text: 'Inventario actualizado en la tienda', time: '10:31:04' },
+];
+// Cables entre cada sistema y el centro (coordenadas en % del tablero). El pulso viaja en el sentido del trazo.
+const wireStep = [1, 3, 4, 5];
+const wiresWide = ['M25 20 C 31 20, 31 40, 37 40', 'M37 70 C 31 70, 31 80, 25 80', 'M63 40 C 69 40, 69 20, 75 20', 'M63 70 C 69 70, 69 80, 75 80'];
+const wiresNarrow = ['M25 13 C 25 22, 40 20, 40 29', 'M40 71 C 40 75, 25 74, 25 79', 'M60 29 C 60 20, 75 22, 75 13', 'M60 71 C 60 75, 75 74, 75 79'];
+const autos = [
+  { name: 'Cobranza automática', when: 'Todos los días · 8:00' },
+  { name: 'Cierre de caja', when: 'Todos los días · 18:00' },
+  { name: 'Pedido a proveedores', when: 'Lunes · 7:00' },
+  { name: 'Reporte de ventas', when: 'Viernes · 17:00' },
+  { name: 'Bienvenida a clientes', when: 'Al registrarse' },
+];
+const flow = [
+  { title: 'Todos los días a las 8:00', sub: 'Se activa sola', result: '8:00' },
+  { title: 'Buscar facturas vencidas', sub: 'En el sistema de facturación', result: '3 encontradas' },
+  { title: 'Enviar recordatorio', sub: 'WhatsApp con enlace de pago', result: '3 enviados' },
+  { title: 'Registrar pagos recibidos', sub: 'Conciliados con el banco', result: '2 pagadas' },
+  { title: 'Enviar resumen a gerencia', sub: 'Por correo', result: 'Enviado' },
+];
+const debtors = [
+  { who: 'Ferretería El Sol', inv: '001-309', amt: '$230,00', paid: true },
+  { who: 'Comercial Rivas', inv: '001-305', amt: '$410,00' },
+  { who: 'Panadería La Espiga', inv: '001-298', amt: '$590,00', paid: true },
+];
+const acts = [
+  { step: 2, title: 'Entendió el pedido', detail: 'Vacuna para un perro, mañana', tool: 'intención: agendar' },
+  { step: 2, title: 'Consultó la agenda', detail: '3 horarios libres mañana', tool: 'agenda.buscar()' },
+  { step: 5, title: 'Creó la cita', detail: 'Mañana 11:30 · Vacunación', tool: 'agenda.crear()' },
+  { step: 5, title: 'Programó un recordatorio', detail: 'WhatsApp mañana a las 9:00', tool: 'whatsapp.programar()' },
+];
+// Narración de cada ejemplo en 4 pasos que se marcan a medida que avanza: barra horizontal bajo la escena en escritorio;
+// en el celular reemplaza a los avisos flotantes (salvo integraciones y automatizaciones, que no tienen espacio).
+const tracks = [
+  [{ s: 2, t: 'Pedido desde la app' }, { s: 4, t: 'Entra al sistema' }, { s: 5, t: 'Factura autorizada por el SRI' }, { s: 6, t: 'WhatsApp al cliente' }],
+  [{ s: 1, t: 'Compra en la web' }, { s: 3, t: 'Pago con tarjeta aprobado' }, { s: 4, t: 'Aviso al dueño' }, { s: 6, t: 'Guía de envío lista' }],
+  [{ s: 2, t: 'El cliente paga su factura' }, { s: 3, t: 'Comprobante enviado' }, { s: 5, t: 'Soporte responde' }, { s: 6, t: 'Entrega programada' }],
+  [{ s: 2, t: 'Firma electrónica' }, { s: 4, t: 'Autorizada por el SRI' }, { s: 5, t: 'Enviada al cliente' }, { s: 6, t: 'Sumada al reporte de IVA' }],
+  [{ s: 1, t: 'Mensaje a las 22:41' }, { s: 2, t: 'Consulta la agenda' }, { s: 3, t: 'Ofrece horarios' }, { s: 5, t: 'Agenda la cita sola' }],
+  [{ s: 1, t: 'Llega el pago del banco' }, { s: 3, t: 'Asiento contable creado' }, { s: 4, t: 'Recibo por WhatsApp' }, { s: 5, t: 'Stock sincronizado' }],
+  [{ s: 1, t: 'Se activa a las 8:00' }, { s: 3, t: 'Recordatorios enviados' }, { s: 4, t: 'Pagos registrados' }, { s: 5, t: 'Resumen a gerencia' }],
+];
+---
+<div class="shw-stage">
+  <!-- 1 · Sistema web + app móvil: el pedido de la app llega al sistema, se factura y se avisa por WhatsApp -->
+  <div class="sc shw has-phone is-current" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">sistema.tunegocio.ec/pedidos</span></div>
+      <div class="shw-app">
+        <div class="shw-side">
+          <div class="shw-brand"><span class="shw-logo"></span>Tu negocio</div>
+          <span class="is-active">Pedidos</span><span>Inventario</span><span>Clientes</span><span>Facturas</span><span>Reportes</span>
+        </div>
+        <div class="shw-main">
+          <div class="shw-head"><strong>Pedidos de hoy</strong><span class="shw-btn">+ Nuevo pedido</span></div>
+          <div class="shw-kpis">
+            <div><small>Ventas de hoy</small><strong class="sc-stack"><span class="shw-old">$1.240,00</span><span class="shw-new">$1.326,40</span></strong></div>
+            <div><small>Pedidos</small><strong class="sc-stack"><span class="shw-old">18</span><span class="shw-new">19</span></strong></div>
+            <div class="shw-kpi--hide"><small>Stock bajo</small><strong>3 productos</strong></div>
+          </div>
+          <div class="shw-table">
+            <div class="shw-tr shw-tr--head"><span>Pedido</span><span>Cliente</span><span class="shw-col-ch">Canal</span><span>Total</span><span>Estado</span></div>
+            <div class="shw-newrow">
+              <div class="shw-tr shw-tr--new"><span>#1043</span><span>María P.</span><span class="shw-col-ch">App móvil</span><span>$86,40</span><span class="shw-st shw-st--ok">Facturado</span></div>
+            </div>
+            {rows.map((r) => (
+              <div class="shw-tr"><span>{r.id}</span><span>{r.who}</span><span class="shw-col-ch">{r.ch}</span><span>{r.total}</span><span class={`shw-st shw-st--${r.tone}`}>{r.st}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shw-phone">
+      <div class="shw-screen">
+        <div class="shw-screen__top"><span class="shw-logo"></span>Mi pedido</div>
+        <div class="shw-item"><span class="shw-thumb"></span><span><b>Café molido 500 g</b><small>2 × $9,00</small></span><b>$18,00</b></div>
+        <div class="shw-item"><span class="shw-thumb shw-thumb--2"></span><span><b>Queso fresco</b><small>3 × $4,80</small></span><b>$14,40</b></div>
+        <div class="shw-item"><span class="shw-thumb shw-thumb--3"></span><span><b>Canasta familiar</b><small>1 × $54,00</small></span><b>$54,00</b></div>
+        <div class="shw-total"><span>Total</span><b>$86,40</b></div>
+        <div class="sc-stack shw-cta-wrap">
+          <span class="shw-cta">Confirmar pedido</span>
+          <span class="shw-cta shw-cta--done"><Fragment set:html={check} />Pedido enviado</span>
+        </div>
+        <div class="shw-tabs"><i class="is-active"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <svg class="shw-link" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M98 30 C 80 34, 70 8, 2 6" /></svg>
+
+    <ol class="shw-track">{tracks[0].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+
+  <!-- 2 · Tienda en línea: el cliente compra en la web y al dueño le llega la venta al celular -->
+  <div class="sc shw st has-phone" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">tutienda.ec</span></div>
+      <div class="st-body">
+        <div class="st-page">
+          <div class="st-nav">
+            <div class="shw-brand"><span class="shw-logo"></span>Tu tienda</div>
+            <span class="st-links"><span>Café</span><span>Chocolate</span><span>Accesorios</span></span>
+            <span class="st-search">Buscar productos</span>
+            <span class="st-cart"><span class="st-bag"></span><span class="sc-stack st-badge"><span class="st-old">2</span><span class="st-new">3</span></span></span>
+          </div>
+          <div class="st-hero">
+            <div><small>Recién tostado</small><strong>Café de altura de Loja</strong></div>
+            <span class="st-ship">Envíos a todo Ecuador</span>
+          </div>
+          <div class="st-grid">
+            {products.map((p) => (
+              <div class={`st-prod${p.hit ? ' st-prod--hit' : ''}`}>
+                <span class="st-img" style={`--c: ${p.tone}`}></span>
+                <b>{p.name}</b>
+                <span class="st-price">{p.price}</span>
+                {p.hit ? (
+                  <span class="sc-stack"><span class="st-add">Agregar</span><span class="st-add st-add--done"><Fragment set:html={check} />Agregado</span></span>
+                ) : <span class="st-add">Agregar</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+        <span class="st-scrim a2"></span>
+        <div class="st-drawer a2">
+          <div class="st-drawer__head"><strong>Tu carrito</strong><small>3 productos</small></div>
+          <div class="st-line"><span class="st-img" style="--c: oklch(40% 0.05 40)"></span><span><b>Chocolate 70%</b><small>2 × $4,80</small></span><b>$9,60</b></div>
+          <div class="st-line"><span class="st-img" style="--c: oklch(52% 0.07 55)"></span><span><b>Café en grano 1 kg</b><small>1 × $16,50</small></span><b>$16,50</b></div>
+          <div class="st-line"><span class="st-img" style="--c: oklch(86% 0.05 160)"></span><span><b>Taza de cerámica</b><small>1 × $12,00</small></span><b>$12,00</b></div>
+          <div class="st-sum"><span>Envío</span><span>$3,00</span></div>
+          <div class="st-sum st-sum--total"><span>Total</span><b>$41,10</b></div>
+          <div class="st-cardpay"><span class="st-chip"></span>Tarjeta •••• 4821</div>
+          <div class="sc-stack">
+            <span class="st-pay">Pagar $41,10</span>
+            <span class="st-pay st-pay--done"><Fragment set:html={check} />Pago aprobado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shw-phone">
+      <div class="st-lock">
+        <span class="st-time">10:24</span>
+        <small class="st-date">martes, 1 de diciembre</small>
+        <div class="st-note a4"><span class="shw-logo"></span><span><small>Tu tienda · ahora</small><b>Nueva venta en línea: $41,10</b><small>Pedido #2087 · pagado con tarjeta</small></span></div>
+        <div class="st-note a5"><span class="shw-logo"></span><span><small>Tu tienda · ahora</small><b>Stock bajo: Café en grano</b><small>Quedan 4 unidades</small></span></div>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[1].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+
+  <!-- 3 · Portal para clientes: el cliente paga su factura y pide soporte sin llamar a nadie -->
+  <div class="sc shw pt has-phone" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">portal.tunegocio.ec</span></div>
+      <div class="shw-app">
+        <div class="shw-side">
+          <div class="shw-brand"><span class="shw-logo"></span>Portal clientes</div>
+          <span class="is-active">Inicio</span><span>Mis pedidos</span><span>Facturas</span><span>Soporte</span>
+        </div>
+        <div class="shw-main">
+          <div class="shw-head">
+            <span><strong>Hola, Ferretería El Sol</strong><small>Cliente desde 2021</small></span>
+            <span class="pt-avatar">FS</span>
+          </div>
+          <div class="shw-kpis">
+            <div><small>Saldo pendiente</small><strong class="sc-stack"><span class="pt-old">$480,00</span><span class="pt-new">$230,00</span></strong></div>
+            <div><small>Facturas por vencer</small><strong class="sc-stack"><span class="pt-old">2</span><span class="pt-new">1</span></strong></div>
+            <div class="shw-kpi--hide"><small>Último pedido</small><strong>#3120</strong></div>
+          </div>
+          <div class="shw-table">
+            <div class="shw-tr shw-tr--head"><span>Factura</span><span class="shw-col-ch">Fecha</span><span>Total</span><span>Estado</span><span>Acción</span></div>
+            {invoices.map((r) => (
+              <div class={`shw-tr${r.hit ? ' pt-hit' : ''}`}>
+                <span>{r.id}</span><span class="shw-col-ch">{r.date}</span><span>{r.total}</span>
+                {r.hit ? (
+                  <>
+                    <span class="sc-stack pt-swap"><span class="shw-st shw-st--go pt-old">Pendiente</span><span class="shw-st shw-st--ok pt-new">Pagada</span></span>
+                    <span class="sc-stack pt-swap"><span class="pt-act pt-act--pay pt-old">Pagar</span><span class="pt-act pt-new">PDF</span></span>
+                  </>
+                ) : (
+                  <>
+                    <span class={`shw-st shw-st--${r.paid ? 'ok' : 'go'}`}>{r.paid ? 'Pagada' : 'Pendiente'}</span>
+                    <span class={`pt-act${r.paid ? '' : ' pt-act--pay'}`}>{r.paid ? 'PDF' : 'Pagar'}</span>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shw-phone">
+      <div class="shw-screen">
+        <div class="shw-screen__top"><span class="shw-logo"></span>Soporte</div>
+        <div class="pt-ticket"><b>Ticket #58</b><span class="sc-stack"><span class="pt-tk pt-tk--open">Abierto</span><span class="pt-tk pt-tk--done">Resuelto</span></span></div>
+        <div class="pt-order"><span><b>Pedido #3120</b><small>12 productos · En preparación</small></span><span class="pt-bar"><i></i></span></div>
+        <div class="pt-chat">
+          <span class="sc-b sc-b--in a4">¿Pueden entregar el pedido #3120 el jueves?</span>
+          <span class="sc-b sc-b--out a5">Sí, queda para el jueves a las 9:00.<small class="pt-who">Equipo Tu negocio · 4 min</small></span>
+        </div>
+        <div class="pt-input">Escribe tu mensaje</div>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[2].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+  <!-- 4 · Facturación electrónica: la factura se firma, el SRI la autoriza y le llega al cliente -->
+  <div class="sc shw fe has-phone" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">sistema.tunegocio.ec/facturar</span></div>
+      <div class="shw-app">
+        <div class="shw-side">
+          <div class="shw-brand"><span class="shw-logo"></span>Tu negocio</div>
+          <span class="is-active">Facturar</span><span>Facturas</span><span>Clientes</span><span>Productos</span><span>Reportes SRI</span>
+        </div>
+        <div class="shw-main fe-main">
+          <div class="fe-doc">
+            <div class="fe-doc__head"><span><small>Factura</small><strong>001-002-000000845</strong></span><small>1 dic 2026</small></div>
+            <div class="fe-client"><small>Cliente</small><b>Distribuidora Andina S.A.</b><small>RUC 1790000000001</small></div>
+            <div class="fe-items">
+              <div class="fe-it fe-it--head"><span>Descripción</span><span>Cant.</span><span>Total</span></div>
+              <div class="fe-it"><span>Mantenimiento de equipos</span><span>1</span><span>$180,00</span></div>
+              <div class="fe-it"><span>Filtro industrial</span><span>4</span><span>$90,00</span></div>
+              <div class="fe-it"><span>Transporte</span><span>1</span><span>$30,00</span></div>
+            </div>
+            <div class="fe-sums">
+              <div><span>Subtotal</span><span>$300,00</span></div>
+              <div><span>IVA 15%</span><span>$45,00</span></div>
+              <div class="fe-total"><span>Total</span><b>$345,00</b></div>
+            </div>
+            <span class="fe-stamp a4">Autorizada SRI</span>
+          </div>
+          <div class="fe-flow">
+            <strong class="fe-flow__title">Estado en el SRI</strong>
+            {['Comprobante generado', 'Firma electrónica', 'Recibida por el SRI', 'Autorizada'].map((t, i) => (
+              <div class={`fe-step fe-k${i + 1}`}><span class="fe-dot"><Fragment set:html={check} /></span>{t}</div>
+            ))}
+            <div class="fe-key a4"><small>Clave de acceso</small><span>0112202601179000000000120010020000008451234567812</span></div>
+            <div class="sc-stack fe-btns">
+              <span class="fe-btn fe-btn--0">Emitir factura</span>
+              <span class="fe-btn fe-btn--1">Procesando…</span>
+              <span class="fe-btn fe-btn--2"><Fragment set:html={check} />Factura emitida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shw-phone">
+      <div class="shw-screen">
+        <div class="shw-screen__top"><span class="fe-mailic"></span>Recibidos</div>
+        <div class="fe-newmail">
+          <div class="fe-mail fe-mail--new">
+            <span class="fe-from"><b>Tu negocio</b><small>ahora</small></span>
+            <b>Factura electrónica 001-002-000000845</b>
+            <small>Adjuntamos tu factura autorizada por el SRI.</small>
+            <span class="fe-files"><span>RIDE.pdf</span><span>XML</span></span>
+          </div>
+        </div>
+        <div class="fe-mail"><span class="fe-from"><b>Banco</b><small>9:12</small></span><small>Tu estado de cuenta de noviembre</small></div>
+        <div class="fe-mail"><span class="fe-from"><b>Proveedor</b><small>ayer</small></span><small>Cotización de repuestos</small></div>
+        <div class="fe-mail"><span class="fe-from"><b>Equipo</b><small>ayer</small></span><small>Turnos de diciembre</small></div>
+        <div class="fe-mail"><span class="fe-from"><b>Contador</b><small>lun</small></span><small>Declaración de noviembre lista</small></div>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[3].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+  <!-- 5 · Integraciones: un pago del banco recorre solo la contabilidad, WhatsApp y la tienda -->
+  <div class="sc shw it" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser it-board">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">sistema.tunegocio.ec/integraciones</span></div>
+      <div class="it-body">
+        <svg class="it-wires it-wires--wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {wiresWide.map((d, i) => (<g class={`it-w it-w${wireStep[i]}`}><path class="it-line" d={d} /><path class="it-pulse" pathLength="1" d={d} /></g>))}
+        </svg>
+        <svg class="it-wires it-wires--narrow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {wiresNarrow.map((d, i) => (<g class={`it-w it-w${wireStep[i]}`}><path class="it-line" d={d} /><path class="it-pulse" pathLength="1" d={d} /></g>))}
+        </svg>
+
+        {nodes.map((n) => (
+          <div class={`it-node it-node--${n.pos} it-n${n.step}`}>
+            <span class="it-ic" style={`--c: ${n.tone}`}>{n.ic}</span>
+            <span class="it-txt"><b>{n.name}</b><span class="sc-stack"><small class="it-old">Conectado</small><small class="it-new">{n.event}</small></span></span>
+          </div>
+        ))}
+
+        <div class="it-core">
+          <div class="it-core__head"><span class="shw-logo"></span><span><b>Tu sistema</b><small>Todo en un solo lugar</small></span></div>
+          {log.map((l, i) => (
+            <div class={`it-log a${l.step}`}><span class="it-tick"><Fragment set:html={check} /></span><span>{l.text}</span><small>{l.time}</small></div>
+          ))}
+        </div>
+
+        <code class="it-code it-code--l a1"><span>POST /api/pagos</span>{'{ "monto": 345.00, "ref": "001-002-845" }'}</code>
+        <code class="it-code it-code--r a5"><span>PATCH /api/inventario</span>{'{ "sku": "CAF-1KG", "stock": 4 }'}</code>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[5].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+  <!-- 6 · Automatizaciones: la cobranza corre sola cada mañana -->
+  <div class="sc shw au" data-scene="6" data-ms="1100" aria-hidden="true">
+    <div class="shw-browser au-board">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">sistema.tunegocio.ec/automatizaciones</span></div>
+      <div class="au-body">
+        <div class="au-list">
+          <strong class="au-h">Automatizaciones</strong>
+          {autos.map((a, i) => (
+            <div class={`au-auto${i === 0 ? ' is-active' : ''}`}><span><b>{a.name}</b><small>{a.when}</small></span><span class="au-toggle"></span></div>
+          ))}
+        </div>
+
+        <div class="au-flow">
+          <div class="au-flow__head"><strong class="au-h">Cobranza automática</strong><span class="au-live"><span class="sc-dot"></span>Activa</span></div>
+          {flow.map((f, i) => (
+            <>
+              {i > 0 && <span class={`au-con au-c${i + 1}`}></span>}
+              <div class={`au-card au-c${i + 1}`}>
+                <span class="au-num">{i + 1}</span>
+                <span class="au-card__txt"><b>{f.title}</b><small>{f.sub}</small></span>
+                <span class={`au-pill a${i + 1}`}><Fragment set:html={check} />{f.result}</span>
+              </div>
+            </>
+          ))}
+        </div>
+
+        <div class="au-res">
+          <strong class="au-h">Cobranza de hoy</strong>
+          <div class="au-rows">
+            {debtors.map((d) => (
+              <div class="au-row">
+                <span><b>{d.who}</b><small>{d.inv}</small></span>
+                <span class="au-amt">{d.amt}</span>
+                <span class="sc-stack au-st">
+                  <span class="shw-st shw-st--go au-v0">Vencida</span>
+                  <span class={`shw-st au-v1 au-mid${d.paid ? '' : ' au-fin'}`}>Recordada</span>
+                  {d.paid && <span class="shw-st shw-st--ok au-v2 au-fin">Pagada</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div class="au-msg a3"><small>Mensaje enviado por WhatsApp</small><span class="sc-b sc-b--out">Hola, Ferretería El Sol. Tu factura 001-309 por $230,00 está vencida. Puedes pagarla aquí: tunegocio.ec/pagar</span></div>
+          <div class="au-kpis">
+            <div><small>Cobrado hoy</small><strong class="sc-stack au-x4"><span class="au-o">$0,00</span><span class="au-n">$820,00</span></strong></div>
+            <div><small>Tiempo ahorrado</small><strong class="sc-stack au-x5"><span class="au-o">0 h</span><span class="au-n">1,5 h</span></strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[6].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+  <!-- 7 · Agente de IA: atiende por WhatsApp de noche, consulta la agenda y agenda la cita solo -->
+  <div class="sc shw ai has-phone" data-scene="6" data-ms="1300" aria-hidden="true">
+    <div class="shw-phone ai-phone">
+      <div class="shw-screen ai-screen">
+        <div class="ai-chat__top"><span class="sc-av"></span><span><b>Tu negocio</b><small>en línea · responde al instante</small></span></div>
+        <div class="ai-chat">
+          <span class="ai-time">Hoy 22:41</span>
+          <span class="sc-b sc-b--in a1">Hola, ¿tienen turno mañana para vacunar a mi perro?</span>
+          <div class="sc-stack ai-slot">
+            <span class="sc-typing"><i></i><i></i><i></i></span>
+            <span class="sc-b sc-b--out a3">¡Hola! Mañana tenemos 9:00, 11:30 o 16:00. ¿Cuál te queda mejor?</span>
+          </div>
+          <span class="sc-b sc-b--in a4">A las 11:30 porfa</span>
+          <div class="sc-stack ai-slot">
+            <span class="sc-typing ai-typing2"><i></i><i></i><i></i></span>
+            <span class="sc-b sc-b--out a5">Listo, quedó agendado para mañana a las 11:30. Te escribo un recordatorio en la mañana.</span>
+          </div>
+        </div>
+        <div class="pt-input">Escribe un mensaje</div>
+      </div>
+    </div>
+
+    <div class="shw-browser ai-panel">
+      <div class="shw-bar"><i></i><i></i><i></i><span class="shw-url">sistema.tunegocio.ec/asistente</span></div>
+      <div class="ai-body">
+        <div class="ai-head">
+          <span class="ai-bot"><span></span></span>
+          <span><strong>Asistente de IA</strong><small>Atiende WhatsApp las 24 horas</small></span>
+          <span class="au-live"><span class="sc-dot"></span>En línea</span>
+        </div>
+        <div class="shw-kpis">
+          <div><small>Conversaciones hoy</small><strong class="sc-stack ai-x6"><span class="au-o">37</span><span class="au-n">38</span></strong></div>
+          <div><small>Citas agendadas</small><strong class="sc-stack ai-x5"><span class="au-o">12</span><span class="au-n">13</span></strong></div>
+          <div class="shw-kpi--hide"><small>Resueltas sin ayuda</small><strong>92%</strong></div>
+        </div>
+        <strong class="au-h ai-sub">Lo que hizo el asistente</strong>
+        <div class="ai-acts">
+          {acts.map((a) => (
+            <div class={`ai-act a${a.step}`}>
+              <span class="it-tick"><Fragment set:html={check} /></span>
+              <span><b>{a.title}</b><small>{a.detail}</small></span>
+              <code>{a.tool}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <ol class="shw-track">{tracks[4].map((x, j) => <li class={`tk-s${x.s}`}><span class="shw-track__dot"><i>{j + 1}</i><Fragment set:html={check} /></span>{x.t}</li>)}</ol>
+
+  </div>
+</div>
+
+<ul class="caps" aria-label="Lo que construimos">
+  {caps.map((c, i) => (
+    <li data-reveal style={`--d: ${i}`}>
+      {c in slideFor ? (
+        <button type="button" class:list={['cap', { 'is-active': slideFor[c] === 0 }]} data-slide={slideFor[c]} aria-pressed={slideFor[c] === 0 ? 'true' : 'false'}>{c}</button>
+      ) : <span class="cap">{c}</span>}
+    </li>
+  ))}
+</ul>
