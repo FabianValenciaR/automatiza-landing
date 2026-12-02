@@ -20,14 +20,20 @@ const home = path === '/' ? '' : '/';
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <!-- Google Tag Manager (GTM-MCRSRRKR): lo más arriba posible del head, como pide Google. -->
+    <!-- Etiqueta de Google (GTM-MCRSRRKR, envía a GA4 G-7XCHE2Z7H3). Lo más arriba posible del head.
+         No se carga en local (localhost, 127.x, *.local), para que las pruebas no ensucien los datos. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      if (!/^(localhost|127\.|\[::1\]|0\.0\.0\.0)|\.local$/.test(location.hostname)) {
+        gtag('js', new Date());
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var gt = document.createElement('script');
+        gt.async = true;
+        gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MCRSRRKR';
+        document.head.appendChild(gt);
+      }
     </script>
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCRSRRKR"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -122,6 +128,28 @@ const home = path === '/' ? '' : '/';
     </footer>
 
     <script is:inline>
+      // Conversiones para GA4: cada clic en WhatsApp o en agendar llamada envía un evento con la sección
+      // y la página desde donde se hizo. Marcarlos como "eventos clave" en GA4 → Administrar → Eventos.
+      {
+        const zona = (a) => {
+          if (a.closest('.nav')) return 'menu';
+          if (a.closest('.hero')) return 'hero';
+          if (a.closest('.close')) return 'cierre';
+          if (a.closest('.footer')) return 'pie';
+          const sec = a.closest('section');
+          return (sec && (sec.id || sec.className.split(' ')[0])) || 'otra';
+        };
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest('a[href]');
+          if (!a) return;
+          const href = a.getAttribute('href');
+          const name = /wa\.me|whatsapp\.com/.test(href) ? 'contacto_whatsapp'
+            : /calendly\.com/.test(href) ? 'agendar_llamada'
+            : href.startsWith('mailto:') ? 'contacto_correo' : null;
+          if (name) gtag('event', name, { ubicacion: zona(a), pagina: location.pathname });
+        });
+      }
+
       // Menú de vidrio: en Chromium el fondo se curva en los bordes (filtro SVG); en el resto queda vidrio esmerilado.
       {
         const nav = document.querySelector('.nav');
