@@ -12,7 +12,7 @@ import { boletos } from '../../data/site';
 const title = 'Caso de éxito: facturación electrónica con QR para una boletería | Automatiza';
 const description = 'Un negocio turístico vende entradas con Loyverse, que no se conecta con el SRI. Conectamos cada venta con su facturación electrónica y pusimos un QR en cada boleto para pedir la factura desde el celular.';
 ---
-<Base title={title} description={description} path={boletos.href}>
+<Base title={title} description={description} path={boletos.href} image="/og/boletos-qr.jpg" schema={{ '@type': 'Article', headline: title.split(' | ')[0], description, image: 'https://automatiza.ec/og/boletos-qr.jpg', inLanguage: 'es', author: { '@id': 'https://automatiza.ec/#empresa' }, publisher: { '@id': 'https://automatiza.ec/#empresa' }, mainEntityOfPage: 'https://automatiza.ec' + boletos.href }}>
   <section class="cs-hero" aria-labelledby="cs-h">
     <div class="container">
       <a class="cs-back" href="/casos"><span aria-hidden="true">←</span> Todos los casos</a>

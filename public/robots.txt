@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /logos
+Disallow: /marca
+
+Sitemap: https://automatiza.ec/sitemap.xml

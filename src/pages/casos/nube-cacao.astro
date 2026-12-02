@@ -12,7 +12,7 @@ import { cacao } from '../../data/site';
 const title = 'Caso de éxito: nube de archivos en AWS para una empresa de cacao | Automatiza';
 const description = 'Una empresa exportadora de cacao pasó sus archivos de Microsoft a AWS: cerca de 90% menos en costo, permisos por persona y espacio que crece sin cambiar de plan.';
 ---
-<Base title={title} description={description} path={cacao.href}>
+<Base title={title} description={description} path={cacao.href} image="/og/nube-cacao.jpg" schema={{ '@type': 'Article', headline: title.split(' | ')[0], description, image: 'https://automatiza.ec/og/nube-cacao.jpg', inLanguage: 'es', author: { '@id': 'https://automatiza.ec/#empresa' }, publisher: { '@id': 'https://automatiza.ec/#empresa' }, mainEntityOfPage: 'https://automatiza.ec' + cacao.href }}>
   <section class="cs-hero" aria-labelledby="cs-h">
     <div class="container">
       <a class="cs-back" href="/casos"><span aria-hidden="true">←</span> Todos los casos</a>

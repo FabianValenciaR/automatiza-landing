@@ -1,0 +1,51 @@
+---
+// Política de privacidad: qué mide el sitio, con qué herramientas y cómo pedir que se borren los datos.
+// Borrador para revisar con un abogado (Ley Orgánica de Protección de Datos Personales de Ecuador).
+import Base from '../layouts/Base.astro';
+import '../styles/case.css';
+import { contact } from '../data/site';
+
+const title = 'Política de privacidad | Automatiza';
+const description = 'Qué datos recoge automatiza.ec, para qué los usamos y cómo puedes pedir que se borren.';
+const updated = '2 de diciembre de 2026';
+---
+<Base title={title} description={description} path="/privacidad">
+  <section class="cs-hero" aria-labelledby="cs-h">
+    <div class="container legal">
+      <a class="cs-back" href="/"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <p class="eyebrow">Privacidad</p>
+      <h1 id="cs-h">Política de privacidad</h1>
+      <p class="legal__date">Última actualización: {updated}</p>
+
+      <h2>Quiénes somos</h2>
+      <p>Automatiza es un equipo de desarrollo de software ubicado en Ecuador. Este sitio, automatiza.ec, presenta nuestros servicios y casos de éxito.</p>
+
+      <h2>Qué datos recogemos</h2>
+      <p>El sitio no tiene formularios ni cuentas de usuario: no te pedimos nombre, correo ni teléfono aquí. Lo único que se registra es cómo se usa el sitio, mediante <strong>Google Analytics</strong>:</p>
+      <ul>
+        <li>Las páginas que visitas y cuánto tiempo pasas en ellas.</li>
+        <li>Tu tipo de dispositivo, navegador y una ubicación aproximada (ciudad o país).</li>
+        <li>De dónde llegaste, por ejemplo una búsqueda en Google o un enlace en redes.</li>
+        <li>Si haces clic en los botones de WhatsApp o de agendar una llamada.</li>
+      </ul>
+      <p>Google Analytics usa cookies para distinguir una visita de otra. Estos datos no nos dicen quién eres.</p>
+
+      <h2>Para qué los usamos</h2>
+      <p>Solo para entender qué partes del sitio sirven y mejorarlas. No vendemos ni compartimos estos datos con terceros para publicidad.</p>
+
+      <h2>Cuando nos escribes o agendas</h2>
+      <p>Si nos escribes por WhatsApp o agendas una llamada por Calendly, esos servicios reciben los datos que tú les des, con sus propias políticas de privacidad. Usamos esa información solo para responderte y preparar tu propuesta.</p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>Los datos de Google Analytics se conservan por el plazo configurado en la herramienta y después se eliminan de forma automática. Las conversaciones contigo se guardan mientras dure la relación comercial o hasta que pidas borrarlas.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso, según la Ley Orgánica de Protección de Datos Personales de Ecuador. Escríbenos y te respondemos.</p>
+      <p>Si no quieres que Google Analytics registre tus visitas, puedes bloquear las cookies en tu navegador o instalar el <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">complemento de inhabilitación de Google Analytics</a>.</p>
+
+      <div class="actions legal__cta">
+        <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

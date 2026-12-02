@@ -470,3 +470,27 @@ button.cap:hover:not(.is-active) { border-color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Aviso de cookies: tarjeta pequeña abajo a la izquierda; en celular, a todo el ancho. Se cierra y no vuelve. */
+.cookie { position: fixed; left: var(--space-md); bottom: var(--space-md); z-index: var(--z-toast); display: flex; align-items: center; gap: var(--space-md); max-width: 30rem; padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-md); background: oklch(99% 0.008 90 / 0.92); box-shadow: 0 12px 32px -14px oklch(20% 0.03 160 / 0.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+.cookie[hidden] { display: none; }
+.cookie p { margin: 0; }
+.cookie a { color: var(--ink); font-weight: 600; }
+.cookie__ok { flex-shrink: 0; min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--cream); font: inherit; font-weight: 700; cursor: pointer; }
+.cookie__ok:hover { background: var(--forest); }
+.cookie__ok:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+@media (max-width: 40rem) { .cookie { left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); max-width: none; } }
+@media (prefers-reduced-motion: no-preference) { .cookie:not([hidden]) { animation: rise-in 600ms var(--ease-expo) 1.2s both; } }
+.footer__bottom p a { text-decoration: underline; text-decoration-color: oklch(98% 0.01 90 / 0.3); text-underline-offset: 3px; }
+
+/* Páginas legales: texto de lectura cómoda */
+.legal { max-width: 46rem; padding-bottom: var(--space-3xl); }
+.legal h1 { margin-top: var(--space-md); font-size: clamp(1.875rem, 2.4vw + 1rem, 3rem); }
+.legal__date { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--muted); }
+.legal h2 { margin-top: var(--space-xl); font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.01em; }
+.legal p, .legal li { margin-top: var(--space-sm); font-size: var(--text-md); line-height: 1.6; color: var(--ink-2); }
+.legal ul { padding-left: 1.2em; list-style: disc; }
+.legal li::marker { color: var(--green); }
+.legal .eyebrow { display: table; }
+.legal a:not(.btn) { color: var(--forest); font-weight: 600; }
+.legal__cta { margin-top: var(--space-xl); }

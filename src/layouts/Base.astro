@@ -8,9 +8,43 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  /** Imagen de vista previa al compartir (1200×630, en public/og). */
+  image?: string;
+  /** Datos estructurados (schema.org) propios de la página. */
+  schema?: Record<string, unknown>;
 }
-const { title, description, path = '/' } = Astro.props;
-const url = `https://automatiza.ec${path}`;
+const { title, description, path = '/', image = '/og/automatiza.jpg', schema } = Astro.props;
+const site = 'https://automatiza.ec';
+const url = `${site}${path}`;
+const imageUrl = `${site}${image}`;
+// Redes: solo se muestran las que ya tienen enlace (las pendientes llevan '#').
+const socialLive = social.filter((s) => s.url && s.url !== '#');
+// Empresa para Google y los asistentes de IA: qué hace, dónde y desde cuánto.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/#empresa`,
+  name: 'Automatiza',
+  url: `${site}/`,
+  logo: `${site}/logo.svg`,
+  image: `${site}/og/automatiza.jpg`,
+  slogan: brand.slogan,
+  description: 'Software a medida para pymes en Ecuador: sistemas web, apps móviles, automatizaciones, chatbots y agentes de IA, facturación electrónica SRI e integraciones.',
+  areaServed: { '@type': 'Country', name: 'Ecuador' },
+  address: { '@type': 'PostalAddress', addressCountry: 'EC' },
+  knowsLanguage: 'es',
+  priceRange: '$$',
+  ...(socialLive.length ? { sameAs: socialLive.map((s) => s.url) } : {}),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.what, description: s.text },
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'USD' },
+    })),
+  },
+};
 const year = new Date().getFullYear();
 // En la portada los enlaces del menú son anclas; en las demás páginas vuelven a la portada.
 const home = path === '/' ? '' : '/';
@@ -39,10 +73,23 @@ const home = path === '/' ? '' : '/';
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Automatiza" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content="es_EC" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {path === '/' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
     <meta name="theme-color" content="#fcf8ee" />
     <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,17 +130,17 @@ const home = path === '/' ? '' : '/';
           <div class="footer__brand">
             <a href="/" class="footer__home" aria-label="Automatiza, inicio"><Logo size={40} /></a>
             <p class="footer__slogan">{brand.slogan}</p>
-            <ul class="footer__social" aria-label="Redes sociales">
-              {social.map((s) => (
+            {socialLive.length > 0 && <ul class="footer__social" aria-label="Redes sociales">
+              {socialLive.map((s) => (
                 <li>
-                  <a href={s.url} aria-label={s.name} target={s.url === '#' ? undefined : '_blank'} rel={s.url === '#' ? undefined : 'noopener'}>
+                  <a href={s.url} aria-label={s.name} target="_blank" rel="noopener">
                     {s.name === 'Instagram' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>}
                     {s.name === 'LinkedIn' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.5 1-2.5 2.3-2.5s2.2.9 2.2 2.5V16"/></svg>}
                     {s.name === 'Facebook' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 20.5v-7h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.5-1.4h1.4V5.1c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.1H9.4v2.8h2.4v7"/></svg>}
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
           <nav class="footer__col" aria-labelledby="ft-serv">
             <p id="ft-serv" class="footer__title">Servicios</p>
@@ -119,12 +166,31 @@ const home = path === '/' ? '' : '/';
           </div>
         </div>
         <div class="footer__bottom">
-          <p>© {year} Automatiza · Ecuador</p>
+          <p>© {year} Automatiza · Ecuador · <a href="/privacidad">Privacidad</a></p>
           <slot name="credits" />
           <a href="#main" class="footer__top-link">Volver arriba <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
+
+    <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies" hidden>
+      <p>Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y qué les interesa. <a href="/privacidad">Más información</a></p>
+      <button type="button" class="cookie__ok">Entendido</button>
+    </div>
+    <script is:inline>
+      {
+        const c = document.getElementById('cookie');
+        let seen = false;
+        try { seen = localStorage.getItem('aviso-cookies') === '1'; } catch (e) {}
+        if (!seen) {
+          c.hidden = false;
+          c.querySelector('button').addEventListener('click', () => {
+            c.hidden = true;
+            try { localStorage.setItem('aviso-cookies', '1'); } catch (e) {}
+          });
+        }
+      }
+    </script>
 
     <script is:inline>
       // Conversiones para GA4 (solo WhatsApp y agendar llamada): cada clic envía un evento con la sección
