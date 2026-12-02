@@ -113,8 +113,7 @@ const home = path === '/' ? '' : '/';
           <div class="footer__col">
             <p class="footer__title">Contacto</p>
             <ul>
-              <li><a href={contact.whatsappUrl} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a></li>
-              <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><a href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
               <li><a href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada</a></li>
             </ul>
           </div>
@@ -128,7 +127,7 @@ const home = path === '/' ? '' : '/';
     </footer>
 
     <script is:inline>
-      // Conversiones para GA4: cada clic en WhatsApp o en agendar llamada envía un evento con la sección
+      // Conversiones para GA4 (solo WhatsApp y agendar llamada): cada clic envía un evento con la sección
       // y la página desde donde se hizo. Marcarlos como "eventos clave" en GA4 → Administrar → Eventos.
       {
         const zona = (a) => {
@@ -144,8 +143,7 @@ const home = path === '/' ? '' : '/';
           if (!a) return;
           const href = a.getAttribute('href');
           const name = /wa\.me|whatsapp\.com/.test(href) ? 'contacto_whatsapp'
-            : /calendly\.com/.test(href) ? 'agendar_llamada'
-            : href.startsWith('mailto:') ? 'contacto_correo' : null;
+            : /calendly\.com/.test(href) ? 'agendar_llamada' : null;
           if (name) gtag('event', name, { ubicacion: zona(a), pagina: location.pathname });
         });
       }

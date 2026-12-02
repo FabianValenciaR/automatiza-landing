@@ -4,10 +4,8 @@ const whatsappNumber = '593961663493';
 const whatsappText = 'Hola Automatiza, quiero automatizar algo en mi negocio.';
 
 export const contact = {
-  whatsappDisplay: '096 166 3493',
   whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`,
   calendlyUrl: 'https://calendly.com/fabianmvr/30min',
-  email: 'hola@automatiza.ec',
 };
 
 // Redes de la empresa. Todavía no existen: cambia cada '#' por el enlace cuando se creen.

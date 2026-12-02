@@ -326,9 +326,6 @@ button.cap:hover:not(.is-active) { border-color: var(--ink-2); }
 .close h2 { color: var(--cream); text-transform: uppercase; max-width: 18ch; font-size: clamp(2rem, 2.6vw + 1rem, 3.25rem); line-height: 1.02; }
 .close__lead { color: var(--forest-ink); font-size: var(--text-xl); max-width: 40ch; }
 .close .actions { margin-top: var(--space-sm); }
-.close__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-xl); margin-top: var(--space-sm); font-size: var(--text-md); color: var(--forest-ink); }
-.close__facts a { text-decoration-color: oklch(95% 0.03 160 / 0.4); }
-.close__facts a:hover { text-decoration-color: var(--forest-ink); }
 
 /* Footer */
 /* Pie en verde bosque: cierra la página con el mismo color que abre el hero. */
