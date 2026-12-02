@@ -1,0 +1,98 @@
+---
+// Estructura común de las páginas públicas: cabecera, menú, pie y animaciones de aparición.
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { contact, brand } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+}
+const { title, description, path = '/' } = Astro.props;
+const url = `https://automatiza.ec${path}`;
+const year = new Date().getFullYear();
+// En la portada los enlaces del menú son anclas; en las demás páginas vuelven a la portada.
+const home = path === '/' ? '' : '/';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="es_EC" />
+    <meta name="theme-color" content="#fcf8ee" />
+    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="/" class="nav__home" aria-label="Automatiza, inicio"><Logo size={38} /></a>
+        <nav aria-label="Principal" class="nav__links">
+          <a href={`${home}#servicios`}>Servicios</a>
+          <a href={`${home}#proceso`}>Cómo trabajamos</a>
+          <a href={`${home}#casos`} aria-current={path.startsWith('/casos') ? 'page' : undefined}>Casos de éxito</a>
+          <a href={`${home}#preguntas`}>Preguntas</a>
+        </nav>
+        <a class="btn btn--primary btn--sm nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <Logo size={40} />
+        <p class="footer__slogan">{brand.slogan}</p>
+        <p class="footer__meta">© {year} Automatiza, Ecuador.</p>
+        <slot name="credits" />
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Animaciones al entrar en pantalla y cifras que cuentan desde cero. Sin JS todo queda visible con su valor final.
+      {
+        if (document.documentElement.classList.contains('motion')) {
+          const io = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+              const loop = e.target.hasAttribute('data-loop');
+              if (e.isIntersecting) { e.target.classList.add('is-in'); if (!loop) io.unobserve(e.target); }
+              if (loop) e.target.classList.toggle('is-playing', e.isIntersecting);
+            }
+          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+          document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+          const co = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              co.unobserve(e.target);
+              const el = e.target, end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = performance.now();
+              const tick = (now) => {
+                const t = Math.min(1, (now - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - t, 3)));
+                el.textContent = pre + v + suf;
+                if (t < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            }
+          }, { threshold: 0.6 });
+          document.querySelectorAll('[data-count]').forEach((el) => co.observe(el));
+        }
+      }
+    </script>
+    <slot name="scripts" />
+  </body>
+</html>

@@ -1,0 +1,78 @@
+---
+// Caso de éxito completo: Yagüi Urco pasó de WhatsApp y Excel a un sistema de reservas propio.
+import Base from '../../layouts/Base.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import Shot from '../../components/Shot.astro';
+import '../../styles/case.css';
+import { contact, yaguiUrco } from '../../data/site';
+
+const title = 'Caso de éxito: Yagüi Urco | Automatiza';
+const description = 'Cómo Yagüi Urco dejó WhatsApp y Excel por un sistema de reservas a la medida: +60% de ingresos, +50% de reservas confirmadas y cero reservas duplicadas.';
+---
+<Base title={title} description={description} path="/casos/yagui-urco">
+  <section class="cs-hero" aria-labelledby="cs-h">
+    <div class="container">
+      <a class="cs-back" href="/#casos"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <div class="head" data-reveal>
+        <p class="eyebrow">Caso de éxito</p>
+        <h1 id="cs-h">De WhatsApp y Excel a un sistema de reservas propio</h1>
+        <p class="head__lead">{yaguiUrco.client} recibía sus reservas por WhatsApp y las controlaba en Excel. Le construimos un sistema a la medida que hoy atiende solo, a cualquier hora.</p>
+      </div>
+      <CaseCard level={2} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="fixes-h">
+    <div class="container">
+      <h2 id="fixes-h" class="case__sub" data-reveal>Cinco problemas, resueltos uno por uno</h2>
+      <ol class="fixes">
+        {yaguiUrco.problems.map((p, i) => (
+          <li class="fix" data-reveal>
+            <div class="fix__text">
+              <span class="fix__num" aria-hidden="true">{i + 1}</span>
+              <h3 class="fix__title">{p.title}</h3>
+              <div class="fix__before"><span class="fix__tag">Antes</span><p>{p.before}</p></div>
+              <div class="fix__after"><span class="fix__tag">Ahora</span><p>{p.after}</p></div>
+            </div>
+            <Shot {...p.shot} device={p.shot.device as 'desktop' | 'phone' | 'email'} class="fix__shot" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="vs-h">
+    <div class="container">
+      <div class="vs" data-reveal>
+        <div class="vs__head">
+          <h2 id="vs-h">¿Por qué no usar Airbnb o Booking?</h2>
+          <p>Sirven para conseguir huéspedes, pero no estaban hechas para cómo trabaja {yaguiUrco.client}.</p>
+        </div>
+        <table class="vs__table">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Necesidad</span></th><th scope="col">Plataforma genérica</th><th scope="col">Sistema a la medida</th></tr>
+          </thead>
+          <tbody>
+            {yaguiUrco.compare.map((c) => (
+              <tr><th scope="row">{c.need}</th><td>{c.generic}</td><td>{c.custom}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="vs__foot">Airbnb o Booking pueden sumar como canal de ventas. El sistema propio es donde se maneja todo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="container">
+      <div class="close__card" data-reveal data-loop>
+        <h2 id="close-h">¿Tu negocio tiene un proceso así de manual?</h2>
+        <p class="close__lead">Cuéntanos cómo trabajas hoy y te decimos qué se puede automatizar.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--light" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,53 +1,20 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Showcase from '../components/Showcase.astro';
+import CaseCard from '../components/CaseCard.astro';
 import Scene from '../components/Scene.astro';
 import '../styles/scenes.css';
 import '../styles/showcase.css';
-import { contact, brand, services, steps, faq, capabilities, experience, team } from '../data/site';
+import '../styles/case.css';
+import { contact, services, steps, faq, capabilities, experience, team, yaguiUrco } from '../data/site';
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
 const description = 'Agencia de software a la medida para pymes en Ecuador: sistemas web, apps móviles, tiendas en línea, integraciones, automatizaciones e IA. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
-const year = new Date().getFullYear();
 const [chatbot, automations, agents, web] = services;
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://automatiza.ec/" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://automatiza.ec/" />
-    <meta property="og:locale" content="es_EC" />
-    <meta name="theme-color" content="#fcf8ee" />
-    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Saltar al contenido</a>
-
-    <header class="nav">
-      <div class="container nav__inner">
-        <a href="/" class="nav__home" aria-label="Automatiza, inicio"><Logo size={38} /></a>
-        <nav aria-label="Principal" class="nav__links">
-          <a href="#servicios">Servicios</a>
-          <a href="#proceso">Cómo trabajamos</a>
-          <a href="#preguntas">Preguntas</a>
-        </nav>
-        <a class="btn btn--primary btn--sm nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos</a>
-      </div>
-    </header>
-
-    <main id="main">
+<Base title={title} description={description}>
       <!-- Hero: foto de fondo, titular centrado y el producto saliendo hacia abajo -->
       <section class="hero">
         <div class="hero__bg" data-slot="hero" data-alt="Foto de una pyme ecuatoriana trabajando: un local, una recepción o una oficina pequeña">
@@ -176,6 +143,21 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         </div>
       </section>
 
+      <!-- Caso de éxito -->
+      <section id="casos" class="case" aria-labelledby="case-h">
+        <div class="container">
+          <div class="head head--center" data-reveal>
+            <p class="eyebrow">Caso de éxito</p>
+            <h2 id="case-h">De WhatsApp y Excel a un sistema de reservas propio</h2>
+            <p class="head__lead">{yaguiUrco.client} recibía sus reservas por WhatsApp y las controlaba en Excel. Le construimos un sistema a la medida que hoy atiende solo, a cualquier hora.</p>
+          </div>
+
+          <CaseCard>
+            <a class="btn btn--light case__more" href="/casos/yagui-urco">Ver el caso completo</a>
+          </CaseCard>
+        </div>
+      </section>
+
       <!-- El equipo -->
       <section class="team" aria-labelledby="team-h">
         <div class="container">
@@ -235,18 +217,9 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
           </div>
         </div>
       </section>
-    </main>
+    <p slot="credits" class="footer__credits">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg">Thecommondesk</a> (CC BY-SA 4.0), Wikimedia Commons.</p>
 
-    <footer class="footer">
-      <div class="container footer__inner">
-        <Logo size={40} />
-        <p class="footer__slogan">{brand.slogan}</p>
-        <p class="footer__meta">© {year} Automatiza, Ecuador.</p>
-        <p class="footer__credits">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg">Thecommondesk</a> (CC BY-SA 4.0), Wikimedia Commons.</p>
-      </div>
-    </footer>
-
-    <script is:inline>
+    <script is:inline slot="scripts">
       const M = document.documentElement.classList.contains('motion');
 
       // Enlaces internos (menú, pie, botones): desplazamiento suave con aceleración, más largo si la sección está lejos.
@@ -346,17 +319,8 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         }
       }
 
-      // Animaciones al entrar en pantalla. Sin JS todo queda visible.
+      // Escenas que se repiten mientras están en pantalla (las apariciones viven en el layout).
       if (M) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) {
-            const loop = e.target.hasAttribute('data-loop');
-            if (e.isIntersecting) { e.target.classList.add('is-in'); if (!loop) io.unobserve(e.target); }
-            if (loop) e.target.classList.toggle('is-playing', e.isIntersecting);
-          }
-        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
         const so = new IntersectionObserver((entries) => {
           for (const e of entries) e.isIntersecting ? play(e.target) : pause(e.target);
         }, { threshold: 0.35 });
@@ -382,7 +346,6 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         onScroll();
       }
     </script>
-    <script is:inline>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+    <script is:inline slot="scripts">window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-  </body>
-</html>
+</Base>

@@ -158,3 +158,60 @@ export const team = [
   { title: 'IA y automatización', text: 'Diseña los chatbots, agentes y flujos que trabajan por ti.' },
   { title: 'Acompañamiento', text: 'Te explica cada avance, te capacita y te atiende después de la entrega.' },
 ];
+
+// Caso de éxito: Yagüi Urco. Cifras de la temporada 2025 (Excel, reservas "REALIZADO" sin duplicados)
+// contra la temporada 2026 (reporte del sistema, reservas e ingresos confirmados).
+export const yaguiUrco = {
+  client: 'Yagüi Urco',
+  kind: 'Glamping, suites y camping · Ecuador',
+  results: [
+    { value: 60, prefix: '+', suffix: '%', label: 'de ingresos', detail: 'frente a la temporada anterior' },
+    { value: 50, prefix: '+', suffix: '%', label: 'de reservas confirmadas', detail: 'frente a la temporada anterior' },
+    { value: 34, prefix: '', suffix: '%', label: 'de las reservas llegan de noche', detail: 'entre las 19:00 y las 08:00' },
+    { value: 0, prefix: '', suffix: '', label: 'reservas duplicadas', detail: 'el sistema bloquea los cruces de fechas' },
+  ],
+  resultsNote: 'Temporada 2025 (WhatsApp y Excel) contra temporada 2026 (sistema). Datos del cliente.',
+  problems: [
+    {
+      title: 'Reservas que se perdían fuera de horario',
+      before: 'Todo pasaba por un WhatsApp atendido en horario de oficina. En 2025, el 44% de las solicitudes no terminó en reserva: se negaron o expiraron sin pago.',
+      after: 'El cliente ve la disponibilidad, reserva y sube su comprobante a cualquier hora. En 2026, 1 de cada 3 reservas se hizo entre las 19:00 y las 08:00.',
+      shot: { label: 'Reserva desde el celular', device: 'phone', src: '/casos/yagui-urco/01-reserva-celular-precio.webp' },
+    },
+    {
+      title: 'Overbooking por errores en el Excel',
+      before: 'La disponibilidad vivía en un Excel que se actualizaba a mano. Bastaba un descuido para vender la misma carpa dos veces.',
+      after: 'Disponibilidad en tiempo real por unidad. Mientras el cliente paga, sus fechas quedan apartadas 30 minutos. Si alguien intenta reservar fechas ya ocupadas, el sistema lo bloquea por su cuenta.',
+      shot: { label: 'Disponibilidad en tiempo real', device: 'desktop', src: '/casos/yagui-urco/03-panel-calendario-disponibilidad.webp' },
+    },
+    {
+      title: 'Información confusa para el personal',
+      before: 'Recepción y limpieza revisaban el mismo Excel, lleno de datos que no necesitaban para su trabajo.',
+      after: 'Cada mañana el personal recibe un correo con quién duerme hoy en cada propiedad: cuántas personas, niños y mascotas. Limpieza sabe para cuántos preparar.',
+      shot: { label: 'Correo diario para el personal', device: 'email', src: '/casos/yagui-urco/07-correo-diario-personal.webp', w: 760, h: 780 },
+    },
+    {
+      title: 'Horas copiando datos a mano',
+      before: 'Cada reserva se pasaba al Excel: fechas, pago, cuenta bancaria, si ya estaba agendada y si ya estaba facturada.',
+      after: 'Todo queda registrado solo: reservas, comprobantes, datos de facturación para el SRI y reportes de ingresos por propiedad.',
+      shot: { label: 'Panel de reservas', device: 'desktop', src: '/casos/yagui-urco/04-panel-reservas.webp' },
+    },
+    {
+      title: 'Confirmaciones informales',
+      before: 'La confirmación era un mensaje de WhatsApp. A veces el cliente no tenía claro si su reserva estaba lista.',
+      after: 'Correos formales de reserva recibida, de confirmación y de recordatorio antes del check-in, con un enlace para cambiar fechas.',
+      shot: { label: 'Correo de confirmación', device: 'email', src: '/casos/yagui-urco/06-correo-confirmacion.webp', w: 760, h: 1075 },
+    },
+  ],
+  // Por qué una plataforma genérica no lo resolvía. Sin cifras de comisión: varían por plataforma y país.
+  compare: [
+    { need: 'Tipos de alojamiento', generic: 'Pensadas para habitaciones o casas', custom: 'Zonas de camping con muchas carpas, suites y glamping, cada uno con sus reglas' },
+    { need: 'Precios', generic: 'Reglas estándar de la plataforma', custom: 'Fin de semana, persona extra, bebés, mascotas, temporadas y descuentos propios' },
+    { need: 'Pagos', generic: 'Cobro a través de la plataforma', custom: 'Transferencia directa a su cuenta, con comprobante, como prefieren sus clientes' },
+    { need: 'Facturación', generic: 'No piden los datos para la factura del SRI', custom: 'Cédula o RUC y razón social dentro de la reserva' },
+    { need: 'Personal', generic: 'Avisos para el anfitrión', custom: 'Correo diario a recepción y limpieza con quién llega y para cuántos preparar' },
+    { need: 'Comisión', generic: 'Un porcentaje de cada reserva', custom: 'Sin comisión por reserva: el ingreso es todo suyo' },
+    { need: 'Clientes y marca', generic: 'El cliente pertenece a la plataforma', custom: 'Su sitio, su marca y su base de clientes' },
+  ],
+  built: ['Sitio de reservas en español e inglés', 'Panel de administración', 'Disponibilidad en tiempo real', 'Pagos con comprobante', 'Correos automáticos', 'Reportes de ingresos', 'Datos de facturación SRI'],
+};
