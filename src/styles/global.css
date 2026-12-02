@@ -508,3 +508,21 @@ button.cap:hover:not(.is-active) { border-color: var(--ink-2); }
 /* Qué incluye el precio "desde" */
 .card__incl { font-size: var(--text-sm); line-height: 1.45; color: var(--ink-2); }
 .card__incl span { font-weight: 700; color: var(--ink); }
+
+/* Servicios de entrada (páginas web y tiendas): tarjetas horizontales y compactas en la fila de abajo de la grilla */
+.bento > .offer { grid-column: span 6; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-lg); padding: var(--space-lg) var(--space-xl); border-radius: var(--radius-lg); background: var(--sand); }
+.offer__text { display: flex; flex-direction: column; gap: var(--space-xs); }
+.offer h3 { font-size: var(--text-lg); }
+.offer__text > p { font-size: var(--text-sm); color: var(--ink-2); }
+.offer__buy { display: flex; flex-direction: column; align-items: flex-start; }
+.offer .price { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 0; padding-top: 0; }
+.offer .price strong { font-size: 1.75rem; }
+@media (min-width: 75rem) {
+  .bento > .offer { grid-column: span 2; padding: var(--space-md) var(--space-lg); }
+  /* Ilustraciones un poco más bajas para que las seis tarjetas entren en una pantalla */
+  .bento .card__visual { padding: var(--space-sm) var(--space-md); }
+  .bento .card__visual .sc { width: min(100%, 230px); font-size: calc(min(100cqi, 230px) * 0.032); }
+}
+@media (max-width: 60rem) { .bento > .offer { grid-column: span 12; } }
+@media (max-width: 40rem) { .bento > .offer { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: var(--space-sm); padding: var(--space-lg); } }

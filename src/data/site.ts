@@ -27,7 +27,7 @@ export const services = [
     what: 'Chatbot con IA',
     text: 'Para WhatsApp o tu web. Responde, agenda citas y toma pedidos mientras duermes.',
     includes: '1 canal (WhatsApp o tu web) con la información de tu negocio.',
-    price: 300,
+    price: 400,
     note: 'más $50 al mes por soporte',
   },
   {
@@ -35,7 +35,7 @@ export const services = [
     what: 'Automatizaciones',
     text: 'Facturas, reportes, pedidos y datos que hoy copias a mano de un sistema a otro.',
     includes: '1 flujo entre 2 sistemas, por ejemplo tus ventas y tu facturación.',
-    price: 200,
+    price: 300,
   },
   {
     title: 'Un asistente que resuelve procesos',
@@ -50,6 +50,21 @@ export const services = [
     text: 'Inventarios, citas, portales para clientes, en la web o en el celular. Hecho a tu medida, no al revés.',
     includes: '1 sistema web o app (iOS y Android) con panel de administración y usuarios con permisos.',
     price: 2000,
+  },
+  // Servicios de entrada: van en una fila compacta, sin ilustración, debajo de las cuatro tarjetas.
+  {
+    title: 'Tu negocio, visible en internet',
+    what: 'Páginas web informativas',
+    text: 'Una web rápida y profesional que aparece en Google y lleva a tus clientes a WhatsApp.',
+    includes: 'hasta 5 secciones, diseño para celular y botón a WhatsApp.',
+    price: 400,
+  },
+  {
+    title: 'Vende en línea todos los días',
+    what: 'Tiendas en línea',
+    text: 'Catálogo, carrito y pagos en línea con tus productos y tu marca.',
+    includes: 'catálogo de productos, carrito y pago con tarjeta o transferencia.',
+    price: 700,
   },
 ];
 

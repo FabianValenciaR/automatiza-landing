@@ -10,7 +10,7 @@ import { contact, services, steps, faq, capabilities, experience, team, yaguiUrc
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
 const description = 'Agencia de software a la medida para pymes en Ecuador: sistemas web, apps móviles, tiendas en línea, integraciones, automatizaciones e IA. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
-const [chatbot, automations, agents, web] = services;
+const [chatbot, automations, agents, web, ...webOffers] = services;
 // Prueba en el primer pantallazo: una cifra por caso, sin montos.
 const proof = [
   { value: yaguiUrco.teaser.value, label: 'en ingresos' },
@@ -132,6 +132,21 @@ const proof = [
                 <a class="card__cta" href={whatsappService(web.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
+
+            <!-- Servicios de entrada: tarjetas compactas sin ilustración (en celular entran al mismo carrusel) -->
+            {webOffers.map((s, i) => (
+              <article class="offer" data-reveal style={`--d: ${i}`}>
+                <div class="offer__text">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <p class="card__incl"><span>Incluye:</span> {s.includes}</p>
+                </div>
+                <div class="offer__buy">
+                  <p class="price"><span>{s.what}, desde</span> <strong>{money(s.price)}</strong></p>
+                  <a class="card__cta" href={whatsappService(s.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
