@@ -4,7 +4,7 @@
 .case { padding-top: var(--space-4xl); }
 
 /* Página del caso */
-.cs-hero { padding-top: var(--space-2xl); }
+.cs-hero { padding-top: calc(var(--nav-space) + var(--space-2xl)); }
 .cs-hero h1 { max-width: 20ch; font-size: clamp(2.25rem, 3.6vw + 1rem, 4.5rem); }
 .cs-back { display: inline-flex; gap: var(--space-xs); margin-bottom: var(--space-xl); color: var(--ink-2); font-weight: 600; text-decoration: none; }
 .cs-back:hover { color: var(--ink); }
@@ -99,6 +99,7 @@
 
 .case__list { display: grid; gap: var(--space-2xl); }
 .case__mark:has(.case__pod) { background: oklch(44% 0.075 50); color: oklch(95% 0.03 70); }
+.case__mark:has(.case__pod.case__tk) { background: oklch(74% 0.12 75); color: oklch(24% 0.04 70); }
 .case__pod { width: 26px; height: 26px; }
 
 /* Costo anual en barras (caso cacao). Una sola medida: nombre y valor escritos, sin leyenda. */
@@ -167,4 +168,101 @@ html.motion .case__card.is-in .cost__bar { transform: none; }
 @media (max-width: 40rem) {
   .cost__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .cost__track { grid-row: 3; margin-top: var(--space-xs); }
+}
+
+/* Tarjetas cortas de los casos: portada y "Otros casos" */
+.ct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.ct--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ct__item { display: flex; }
+.ct__card { flex: 1; display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-xl); border-radius: var(--radius-xl); background: var(--forest); color: var(--forest-ink); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.ct__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-app); }
+.ct__card:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.ct__title { margin: 0; color: var(--cream); font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem); line-height: 1.15; font-weight: 600; font-variation-settings: "wdth" 125; letter-spacing: -0.015em; }
+.ct__stat { display: flex; flex-direction: column; gap: var(--space-2xs); margin-top: auto; padding-top: var(--space-lg); border-top: 1px solid oklch(98% 0.01 90 / 0.16); }
+.ct__stat strong { color: var(--mint); font-size: clamp(2.25rem, 2vw + 1rem, 3rem); font-weight: 600; font-variation-settings: "wdth" 125; letter-spacing: -0.03em; line-height: 1; }
+.ct__stat span { color: oklch(84% 0.03 160); font-size: var(--text-sm); line-height: 1.4; }
+.ct__go { color: var(--cream); font-weight: 700; }
+.ct__go span { display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
+.ct__card:hover .ct__go span { transform: translateX(4px); }
+.ct__cta { margin-top: var(--space-2xl); }
+@media (prefers-reduced-motion: reduce) { .ct__card, .ct__go span { transition: none; } .ct__card:hover { transform: none; } }
+
+/* Página de todos los casos y "Otros casos" */
+.cs-list { margin-top: var(--space-2xl); }
+.cs-more__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); margin: var(--space-3xl) 0 var(--space-xl); }
+.cs-more__head .case__sub { margin: 0; text-align: left; }
+.cs-more__all { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.cs-more__all:hover { color: var(--ink); }
+
+/* En pantallas chicas, carrusel horizontal: se asoma la siguiente tarjeta */
+@media (max-width: 60rem) {
+  .ct, .ct--two { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 22rem); gap: var(--space-md); margin-inline: calc(-1 * var(--gutter, 1rem)); padding: var(--space-2xs) var(--gutter, 1rem) var(--space-md); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 1rem); scrollbar-width: none; }
+  .ct::-webkit-scrollbar { display: none; }
+  .ct__item { scroll-snap-align: start; }
+  .ct__card { gap: var(--space-md); padding: var(--space-lg); }
+  .ct__card:hover { transform: none; box-shadow: none; }
+  .ct__cta { margin-top: var(--space-lg); }
+}
+
+/* ───────── Celular: casos más compactos ─────────
+   Tarjeta: cliente y titular, luego la imagen y las cifras; lo construido va en una sola fila deslizable.
+   Comparación y ventajas pasan a carrusel; los problemas quedan apilados pero con imagen más baja. */
+@media (max-width: 40rem) {
+  .cs-hero h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  .cs-hero .head__lead { font-size: var(--text-md); }
+  .cs-back { margin-bottom: var(--space-md); }
+  .cs-list { margin-top: var(--space-xl); gap: var(--space-lg); }
+
+  .case__card { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg) var(--space-md); border-radius: var(--radius-lg); }
+  .case__intro { display: contents; }
+  .case__client { order: 1; }
+  .case__intro :is(h2, h3) { order: 2; font-size: 1.375rem; }
+  .case__devices { order: 3; margin: var(--space-xs) 0; }
+  .case__results { order: 4; gap: var(--space-md) var(--space-sm); padding-top: var(--space-md); }
+  .case__note { order: 5; margin-top: 0; }
+  .case__built { order: 6; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-md)); padding-inline: var(--space-md); scrollbar-width: none; mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .case__built::-webkit-scrollbar { display: none; }
+  .case__built li { flex: none; font-size: var(--text-xs); white-space: nowrap; }
+  .case__more { order: 7; align-self: stretch; }
+  .case__results dt { font-size: 2rem; }
+  .case__results dd { margin-top: var(--space-2xs); font-size: var(--text-xs); }
+  .case__results dd strong { font-size: var(--text-sm); }
+
+  .case__sub { margin: var(--space-2xl) 0 var(--space-lg); }
+  .fix { gap: var(--space-md); padding: var(--space-md); }
+  .fix__text { gap: var(--space-sm); }
+  .fix__num { width: 32px; height: 32px; font-size: var(--text-sm); }
+  .fix__before, .fix__after { padding: var(--space-sm) var(--space-md); }
+  .fix__before p, .fix__after p { font-size: var(--text-sm); }
+  .fix__shot.shot--phone { width: min(100%, 168px); }
+  .fix__stat { padding: var(--space-lg); }
+  .fix__stat strong { font-size: 2.75rem; }
+  .fix__stat span { font-size: var(--text-md); }
+  .fix__list { padding: var(--space-md); }
+  .fix__list li { padding: var(--space-sm) 0; font-size: var(--text-sm); }
+  .fix__flow { gap: var(--space-md); padding: var(--space-lg); }
+  .fix__flow li { font-size: var(--text-md); }
+
+  /* Comparación: cada fila es una tarjeta en un carrusel */
+  .vs { margin-top: var(--space-2xl); padding: var(--space-lg) 0 var(--space-md); overflow: hidden; }
+  .vs__head { margin-bottom: var(--space-md); padding-inline: var(--space-md); }
+  .vs__head h2 { font-size: 1.375rem; }
+  .vs__head p { font-size: var(--text-md); }
+  .vs__table tbody { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--space-md) var(--space-xs); scroll-padding-inline: var(--space-md); scrollbar-width: none; }
+  .vs__table tbody::-webkit-scrollbar { display: none; }
+  .vs__table tr { display: flex; flex-direction: column; padding: var(--space-md); border: 1px solid var(--line); border-radius: var(--radius-md); scroll-snap-align: start; }
+  .vs__table td:last-child { margin-top: auto; }
+  .vs__foot { padding-inline: var(--space-md); }
+
+  /* Ventajas: carrusel */
+  .perks { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-xs); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .perks::-webkit-scrollbar { display: none; }
+  .perk { padding: var(--space-lg); scroll-snap-align: start; }
+  .perk h3 { font-size: var(--text-lg); }
+  .perk p { font-size: var(--text-sm); }
+  .cs-more__head { margin: var(--space-2xl) 0 var(--space-md); }
+  .case__devices .cost { gap: var(--space-md); padding: var(--space-md); }
+  .case__devices .cost__rows { gap: var(--space-md); }
+  .case__devices .cost__track { height: 20px; }
+  .case__devices .cost__val { font-size: 1.375rem; }
 }

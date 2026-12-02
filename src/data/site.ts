@@ -10,6 +10,13 @@ export const contact = {
   email: 'hola@automatiza.ec',
 };
 
+// Redes de la empresa. Todavía no existen: cambia cada '#' por el enlace cuando se creen.
+export const social = [
+  { name: 'Instagram', url: '#' },
+  { name: 'LinkedIn', url: '#' },
+  { name: 'Facebook', url: '#' },
+];
+
 export const brand = {
   name: 'Automatiza',
   slogan: 'Tecnología a la medida, al alcance de tu negocio.',
@@ -165,6 +172,7 @@ export const yaguiUrco = {
   client: 'Yagüi Urco',
   kind: 'Glamping, suites y camping · Ecuador',
   href: '/casos/yagui-urco',
+  teaser: { value: '+60%', label: 'de ingresos frente a la temporada anterior' },
   headline: 'Un sistema de reservas a la medida, no una plataforma genérica',
   results: [
     { value: 60, prefix: '+', suffix: '%', label: 'de ingresos', detail: 'frente a la temporada anterior' },
@@ -225,6 +233,7 @@ export const cacao = {
   client: 'Empresa exportadora de cacao',
   kind: 'Agroindustria · Ecuador · 25 personas',
   href: '/casos/nube-cacao',
+  teaser: { value: '−90%', label: 'en el costo de su nube de archivos' },
   headline: 'Una nube de archivos que cobra por uso, no por persona',
   results: [
     { value: 90, prefix: '−', suffix: '%', label: 'en costo de la nube', detail: 'estimado con 25 personas y 1 TB' },
@@ -300,6 +309,7 @@ export const boletos = {
   client: 'Negocio turístico',
   kind: 'Boletería de entradas · Ecuador',
   href: '/casos/boletos-qr',
+  teaser: { value: '0', label: 'datos pedidos en caja: la fila no se detiene' },
   headline: 'Facturación electrónica para un POS que no la tenía',
   results: [
     { value: 4, prefix: '', suffix: ' h', label: 'para pedir la factura desde el celular', detail: 'después se emite sola a consumidor final' },

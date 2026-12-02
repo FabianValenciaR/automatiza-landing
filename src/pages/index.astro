@@ -1,36 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
 import Showcase from '../components/Showcase.astro';
-import CaseCards from '../components/CaseCards.astro';
+import CaseTeasers from '../components/CaseTeasers.astro';
 import Scene from '../components/Scene.astro';
 import '../styles/scenes.css';
 import '../styles/showcase.css';
 import '../styles/case.css';
-import { contact, services, steps, faq, capabilities, experience, team } from '../data/site';
+import { contact, services, steps, faq, capabilities, experience, team, yaguiUrco, cacao, boletos } from '../data/site';
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
 const description = 'Agencia de software a la medida para pymes en Ecuador: sistemas web, apps móviles, tiendas en línea, integraciones, automatizaciones e IA. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
 const [chatbot, automations, agents, web] = services;
+// Prueba en el primer pantallazo: una cifra por caso, sin montos.
+const proof = [
+  { value: yaguiUrco.teaser.value, label: 'en ingresos' },
+  { value: cacao.teaser.value, label: 'en costo de nube' },
+  { value: boletos.teaser.value, label: 'datos pedidos en caja' },
+];
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
 <Base title={title} description={description}>
       <!-- Hero: foto de fondo, titular centrado y el producto saliendo hacia abajo -->
       <section class="hero">
-        <div class="hero__bg" data-slot="hero" data-alt="Foto de una pyme ecuatoriana trabajando: un local, una recepción o una oficina pequeña">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/1920px-CM_Deep_Ellum_12122018-28_%281%29.jpg"
-            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/960px-CM_Deep_Ellum_12122018-28_%281%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/1280px-CM_Deep_Ellum_12122018-28_%281%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/CM_Deep_Ellum_12122018-28_%281%29.jpg/1920px-CM_Deep_Ellum_12122018-28_%281%29.jpg 1920w"
-            sizes="100vw" width="5472" height="3648" alt="" fetchpriority="high" />
-        </div>
+        <div class="hero__bg" aria-hidden="true"></div>
         <div class="container hero__content">
-          <span class="hero__mark" aria-hidden="true"><Logo size={54} withWordmark={false} centered /></span>
-          <h1>Software a medida,<br /> a precio de pyme</h1>
-          <p class="hero__lead">Creamos el sistema web o la app móvil que tu negocio necesita, de la idea a producción. Construido con IA y revisado línea por línea por un desarrollador senior.</p>
+          <p class="hero__tag">Software a medida para pymes en Ecuador</p>
+          <h1><span>Software a medida,</span> <span class="hero__em">a precio de pyme</span></h1>
+          <p class="hero__lead">Sistemas web y apps móviles para tu negocio, de la idea a producción. Hechos con IA y revisados por un desarrollador senior.</p>
           <div class="actions actions--center">
             <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
             <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
           </div>
+          <a class="hero__proof" href="/casos">
+            <span class="hero__stats">
+              {proof.map((p) => <span><strong>{p.value}</strong> {p.label}</span>)}
+            </span>
+            <span class="hero__more">Ver casos <span aria-hidden="true">→</span></span>
+          </a>
         </div>
         <div class="container hero__product">
           <Showcase caps={capabilities} />
@@ -151,10 +157,9 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
             <h2 id="case-h">Software que ya está trabajando</h2>
             <p class="head__lead">Tres negocios, tres problemas distintos: reservas que se perdían por WhatsApp, una nube que cobraba por persona y un POS que no facturaba.</p>
           </div>
-          <div class="case__list">
-            <CaseCards which="yagui" more />
-            <CaseCards which="cacao" more />
-            <CaseCards which="boletos" more />
+          <CaseTeasers />
+          <div class="actions actions--center ct__cta" data-reveal>
+            <a class="btn btn--primary" href="/casos">Ver todos los casos de éxito</a>
           </div>
         </div>
       </section>
@@ -218,7 +223,6 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
           </div>
         </div>
       </section>
-    <p slot="credits" class="footer__credits">Fotografía: <a href="https://commons.wikimedia.org/wiki/File:CM_Deep_Ellum_12122018-28_(1).jpg">Thecommondesk</a> (CC BY-SA 4.0), Wikimedia Commons.</p>
 
     <script is:inline slot="scripts">
       const M = document.documentElement.classList.contains('motion');

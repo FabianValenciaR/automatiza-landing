@@ -5,6 +5,7 @@ import CaseCards from '../../components/CaseCards.astro';
 import CaseFixes from '../../components/CaseFixes.astro';
 import CaseCompare from '../../components/CaseCompare.astro';
 import CaseClose from '../../components/CaseClose.astro';
+import CaseTeasers from '../../components/CaseTeasers.astro';
 import '../../styles/case.css';
 import { boletos } from '../../data/site';
 
@@ -14,7 +15,7 @@ const description = 'Un negocio turístico vende entradas con Loyverse, que no s
 <Base title={title} description={description} path={boletos.href}>
   <section class="cs-hero" aria-labelledby="cs-h">
     <div class="container">
-      <a class="cs-back" href="/#casos"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <a class="cs-back" href="/casos"><span aria-hidden="true">←</span> Todos los casos</a>
       <div class="head" data-reveal>
         <p class="eyebrow">Caso de éxito</p>
         <h1 id="cs-h">Del POS a la factura del SRI sin detener la fila</h1>
@@ -44,6 +45,16 @@ const description = 'Un negocio turístico vende entradas con Loyverse, que no s
           <li class="perk" data-reveal><h3>{a.title}</h3><p>{a.text}</p></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="cs-section cs-more" aria-labelledby="more-h">
+    <div class="container">
+      <div class="cs-more__head" data-reveal>
+        <h2 id="more-h" class="case__sub">Otros casos</h2>
+        <a class="cs-more__all" href="/casos">Ver todos <span aria-hidden="true">→</span></a>
+      </div>
+      <CaseTeasers exclude="boletos" />
     </div>
   </section>
 

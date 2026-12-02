@@ -1,0 +1,31 @@
+---
+// Tarjetas cortas de los casos: marca, tipo de negocio, titular, una cifra y el enlace al caso.
+// En la portada van las tres; al final de cada caso, las otras dos (`exclude`).
+import CaseMark from './CaseMark.astro';
+import { yaguiUrco, cacao, boletos } from '../data/site';
+
+type Which = 'yagui' | 'cacao' | 'boletos';
+interface Props { exclude?: Which; level?: 3 | 4; }
+const { exclude, level = 3 } = Astro.props;
+const H = `h${level}` as 'h3' | 'h4';
+const all = [
+  { which: 'yagui' as const, c: yaguiUrco },
+  { which: 'cacao' as const, c: cacao },
+  { which: 'boletos' as const, c: boletos },
+].filter((x) => x.which !== exclude);
+---
+<ul class:list={['ct', { 'ct--two': all.length === 2 }]}>
+  {all.map(({ which, c }) => (
+    <li class="ct__item" data-reveal>
+      <a class="ct__card" href={c.href}>
+        <span class="case__client">
+          <span class="case__mark" aria-hidden="true"><CaseMark which={which} /></span>
+          <span><strong>{c.client}</strong><small>{c.kind}</small></span>
+        </span>
+        <H class="ct__title">{c.headline}</H>
+        <span class="ct__stat"><strong>{c.teaser.value}</strong><span>{c.teaser.label}</span></span>
+        <span class="ct__go">Ver el caso <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+  ))}
+</ul>

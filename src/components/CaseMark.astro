@@ -1,0 +1,12 @@
+---
+// Marca circular de cada caso: iniciales o un ícono. La usan la tarjeta completa y la tarjeta corta.
+interface Props { which: 'yagui' | 'cacao' | 'boletos'; }
+const { which } = Astro.props;
+---
+{which === 'yagui' && <Fragment>YU</Fragment>}
+{which === 'cacao' && (
+  <svg class="case__pod" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5c4.2 2.6 6 6.2 6 9.5s-1.8 6.9-6 9.5c-4.2-2.6-6-6.2-6-9.5s1.8-6.9 6-9.5z"/><path d="M12 3v18M9 5.5c-.8 2-1.2 4.2-1.2 6.5s.4 4.5 1.2 6.5M15 5.5c.8 2 1.2 4.2 1.2 6.5s-.4 4.5-1.2 6.5"/></svg>
+)}
+{which === 'boletos' && (
+  <svg class="case__pod case__tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7.5a1.5 1.5 0 011.5-1.5h15A1.5 1.5 0 0121 7.5v2a2.5 2.5 0 000 5v2a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 16.5v-2a2.5 2.5 0 000-5z"/><path d="M14.5 6v12" stroke-dasharray="1.6 1.8"/></svg>
+)}

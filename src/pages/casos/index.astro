@@ -1,0 +1,29 @@
+---
+// Todos los casos de éxito con su tarjeta completa. Desde aquí se entra a cada caso.
+import Base from '../../layouts/Base.astro';
+import CaseCards from '../../components/CaseCards.astro';
+import CaseClose from '../../components/CaseClose.astro';
+import '../../styles/case.css';
+
+const title = 'Casos de éxito | Automatiza';
+const description = 'Software a la medida que ya está trabajando: un sistema de reservas propio, una nube de archivos que cobra por uso y facturación electrónica con QR para un POS.';
+---
+<Base title={title} description={description} path="/casos">
+  <section class="cs-hero" aria-labelledby="cs-h">
+    <div class="container">
+      <a class="cs-back" href="/"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <div class="head" data-reveal>
+        <p class="eyebrow">Casos de éxito</p>
+        <h1 id="cs-h">Software que ya está trabajando</h1>
+        <p class="head__lead">Tres negocios, tres problemas distintos: reservas que se perdían por WhatsApp, una nube que cobraba por persona y un POS que no facturaba. Cada caso cuenta qué cambió y cómo lo resolvimos.</p>
+      </div>
+      <div class="case__list cs-list">
+        <CaseCards which="yagui" more />
+        <CaseCards which="cacao" more />
+        <CaseCards which="boletos" more />
+      </div>
+    </div>
+  </section>
+
+  <CaseClose />
+</Base>
