@@ -1,0 +1,103 @@
+---
+// Página por ciudad (Ambato, Riobamba, Guaranda): qué negocios hay, qué les resolvemos, precios y preguntas locales.
+// El contenido de cada ciudad vive en `cities` (src/data/site.ts).
+import Base from '../layouts/Base.astro';
+import CaseTeasers from '../components/CaseTeasers.astro';
+import CaseClose from '../components/CaseClose.astro';
+import '../styles/case.css';
+import { cities, services, contact, money, whatsappFor, whatsappService, type City } from '../data/site';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { ciudad: city.slug }, props: { city } }));
+}
+
+const { city } = Astro.props as { city: City };
+const path = `/${city.slug}`;
+const priceOf = (what: string) => services.find((s) => s.what === what)?.price;
+const ordered = [...services].sort((a, b) => a.price - b.price);
+const schema = {
+  '@type': 'Service',
+  name: `Software a medida en ${city.name}`,
+  description: city.description,
+  serviceType: 'Desarrollo de software a medida',
+  provider: { '@id': 'https://automatiza.ec/#empresa' },
+  areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'AdministrativeArea', name: city.province } },
+  offers: ordered.map((s) => ({ '@type': 'Offer', name: s.what, priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'USD', valueAddedTaxIncluded: false } })),
+};
+---
+<Base title={city.title} description={city.description} path={path} image={`/og/${city.slug}.jpg`} schema={schema}>
+  <section class="cs-hero city" aria-labelledby="cs-h">
+    <div class="container">
+      <a class="cs-back" href="/"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <div class="head" data-reveal>
+        <p class="eyebrow">{city.region}</p>
+        <h1 id="cs-h">Software a medida para negocios de {city.name}</h1>
+        <p class="head__lead">{city.lead}</p>
+      </div>
+      <div class="actions city__actions" data-reveal>
+        <a class="btn btn--primary" href={whatsappFor(path)} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn btn--ghost-dark" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
+      </div>
+      <ul class="city__facts" aria-label="Por qué trabajar con nosotros">
+        <li>{city.slug === 'guaranda' ? 'Estamos en Guaranda' : `Te visitamos en ${city.name}`}</li>
+        <li>Facturación electrónica SRI</li>
+        <li>Precios desde {money(ordered[0].price)} + IVA</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="needs-h">
+    <div class="container">
+      <h2 id="needs-h" class="case__sub" data-reveal>Lo que resolvemos a los negocios de {city.name}</h2>
+      <ul class="needs">
+        {city.needs.map((n, i) => (
+          <li class="need" data-reveal style={`--d: ${i}`}>
+            <p class="need__sector">{n.sector}</p>
+            <div class="fix__before"><span class="fix__tag">Hoy</span><p>{n.problem}</p></div>
+            <div class="fix__after"><span class="fix__tag">Con Automatiza</span><p>{n.fix}</p></div>
+            <p class="need__svc"><span>{n.service}, desde</span> <strong>{money(priceOf(n.service) ?? 0)}</strong></p>
+            <a class="card__cta" href={whatsappService(`${n.service} (${city.name})`)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="prices-h">
+    <div class="container">
+      <h2 id="prices-h" class="case__sub" data-reveal>Precios de referencia</h2>
+      <ul class="prices" data-reveal>
+        {ordered.map((s) => (
+          <li><span>{s.what}</span><strong>desde {money(s.price)}</strong></li>
+        ))}
+      </ul>
+      <p class="prices__note">En dólares, más IVA. Cada propuesta se ajusta a tu caso. <a href="/#servicios">Ver qué incluye cada servicio</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-more" aria-labelledby="more-h">
+    <div class="container">
+      <div class="cs-more__head" data-reveal>
+        <h2 id="more-h" class="case__sub">Software que ya está trabajando</h2>
+        <a class="cs-more__all" href="/casos">Ver todos <span aria-hidden="true">→</span></a>
+      </div>
+      <CaseTeasers />
+    </div>
+  </section>
+
+  <section class="cs-section faq" aria-labelledby="faq-h">
+    <div class="container faq__inner">
+      <h2 id="faq-h" class="case__sub" data-reveal>Preguntas de negocios de {city.name}</h2>
+      <div class="faq__list">
+        {city.faq.map((f, i) => (
+          <details class="qa" data-reveal style={`--d: ${i}`}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CaseClose title={`¿Tienes un negocio en ${city.name}?`} />
+</Base>

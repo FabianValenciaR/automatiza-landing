@@ -2,7 +2,7 @@
 // Estructura común de las páginas públicas: cabecera, menú, pie y animaciones de aparición.
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { contact, brand, social, services, yaguiUrco, cacao, boletos, whatsappFor } from '../data/site';
+import { contact, brand, social, services, yaguiUrco, cacao, boletos, cities, whatsappFor } from '../data/site';
 
 interface Props {
   title: string;
@@ -30,7 +30,10 @@ const org = {
   image: `${site}/og/automatiza.jpg`,
   slogan: brand.slogan,
   description: 'Software a medida para pymes en Ecuador: sistemas web, apps móviles, automatizaciones, chatbots y agentes de IA, facturación electrónica SRI e integraciones.',
-  areaServed: { '@type': 'Country', name: 'Ecuador' },
+  areaServed: [
+    ...cities.map((c) => ({ '@type': 'City', name: c.name, containedInPlace: { '@type': 'AdministrativeArea', name: c.province } })),
+    { '@type': 'Country', name: 'Ecuador' },
+  ],
   address: { '@type': 'PostalAddress', addressLocality: 'Guaranda', addressRegion: 'Bolívar', addressCountry: 'EC' },
   knowsLanguage: 'es',
   priceRange: '$$',
@@ -156,6 +159,13 @@ const wa = whatsappFor(path);
               <li><a href={cacao.href}>Nube de archivos para cacao</a></li>
               <li><a href={boletos.href}>Boletería con QR</a></li>
               <li><a href="/casos" class="footer__all">Ver todos <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </nav>
+          <nav class="footer__col" aria-labelledby="ft-city">
+            <p id="ft-city" class="footer__title">Dónde trabajamos</p>
+            <ul>
+              {cities.map((c) => <li><a href={`/${c.slug}`}>Software en {c.name}</a></li>)}
+              <li><span class="footer__note">Resto del país por videollamada</span></li>
             </ul>
           </nav>
           <div class="footer__col">

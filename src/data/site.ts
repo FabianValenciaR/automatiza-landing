@@ -102,8 +102,8 @@ export const faq = [
     a: 'Solo si tu solución los necesita. El mantenimiento (servidor, copias de seguridad, ajustes y soporte) va desde $50 al mes; un chatbot con IA, $50 al mes por soporte, más los mensajes de WhatsApp que cobra Meta. Te los mostramos desde la propuesta, sin sorpresas.',
   },
   {
-    q: '¿Trabajan solo en Ecuador?',
-    a: 'Estamos en Guaranda, Ecuador, y atendemos negocios de todo el país. Como trabajamos por videollamada y WhatsApp, también podemos ayudarte si estás en otro lugar.',
+    q: '¿Dónde trabajan? ¿Pueden venir a mi negocio?',
+    a: 'Estamos en Guaranda y trabajamos de cerca con negocios de Guaranda, Ambato, Riobamba y sus alrededores: coordinamos una visita para entender cómo trabajas. Al resto del país lo atendemos por videollamada y WhatsApp.',
   },
 ];
 
@@ -413,6 +413,94 @@ export const boletos = {
   built: ['Webhook para Loyverse', 'Base de datos propia', 'Conexión con su facturación electrónica', 'QR en cada boleto', 'Página para pedir la factura', 'Consumidor final automático', 'Verificación para cajeros'],
 };
 
+// Ciudades donde trabajamos de cerca (Sierra Centro). Cada una tiene su página en /<slug> con contenido propio:
+// sus tipos de negocio, qué les resolvemos y preguntas locales. Los sectores salen de estudios públicos de cada ciudad.
+export type City = {
+  slug: string; name: string; province: string; region: string; distance: string;
+  title: string; description: string; lead: string;
+  needs: { sector: string; problem: string; fix: string; service: string }[];
+  faq: { q: string; a: string }[];
+};
+export const cities: City[] = [
+  {
+    slug: 'ambato', name: 'Ambato', province: 'Tungurahua', region: 'Ambato y Tungurahua', distance: 'a pocas horas de Guaranda',
+    title: 'Software a medida en Ambato: facturación, inventarios y tiendas en línea | Automatiza',
+    description: 'Software a medida para comercios, fábricas y emprendimientos de Ambato y Tungurahua: facturación electrónica SRI, inventarios, tiendas en línea y chatbots para WhatsApp.',
+    lead: 'Ambato vive del comercio, de sus fábricas de calzado, cuero, textiles y alimentos, y del turismo de Tungurahua. Hacemos el sistema que tu negocio necesita para vender más y dejar el cuaderno y el Excel: facturación electrónica, inventario, pedidos y ventas en línea.',
+    needs: [
+      { sector: 'Comercio mayorista y minorista', problem: 'Inventario en Excel, varios locales que no cuadran y facturas que se hacen a mano en otro sistema.', fix: 'Un sistema con inventario por local, ventas y facturación electrónica del SRI en un solo lugar.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Calzado, cuero y textiles', problem: 'Pedidos de clientes por WhatsApp, órdenes de producción en papel y nadie sabe en qué va cada pedido.', fix: 'Pedidos que entran solos desde WhatsApp y un tablero con el estado de cada orden, de la compra de material a la entrega.', service: 'Chatbot con IA' },
+      { sector: 'Marcas que quieren vender a todo el país', problem: 'Solo venden a quien llega al local o al mercado mayorista.', fix: 'Una tienda en línea con tus productos, pagos y envíos, conectada a tu inventario.', service: 'Tiendas en línea' },
+      { sector: 'Turismo en Ambato, Baños y Tungurahua', problem: 'Hoteles, hostales y operadoras que reciben reservas por WhatsApp y pagan comisión a las plataformas por cada huésped.', fix: 'Reservas en línea en tu propio sitio, con disponibilidad real y pago con comprobante, como en el caso de Yagüi Urco.', service: 'Software web y apps móviles a la medida' },
+    ],
+    faq: [
+      { q: '¿Pueden reunirse conmigo en Ambato?', a: 'Sí. Coordinamos una visita a tu negocio para entender cómo trabajas; el resto del proyecto lo seguimos por WhatsApp y videollamada, con avances cada semana.' },
+      { q: '¿Se conecta con la facturación electrónica del SRI?', a: 'Sí. Conectamos tu sistema o tu POS con la facturación electrónica, como hicimos en el caso de la boletería.' },
+    ],
+  },
+  {
+    slug: 'riobamba', name: 'Riobamba', province: 'Chimborazo', region: 'Riobamba y Chimborazo', distance: 'a pocas horas de Guaranda',
+    title: 'Software a medida en Riobamba: sistemas, reservas y facturación SRI | Automatiza',
+    description: 'Software a medida para comercios, constructoras, fábricas y negocios turísticos de Riobamba y Chimborazo: sistemas web, reservas en línea, facturación SRI y automatizaciones.',
+    lead: 'En Riobamba pesan el comercio, la construcción, la manufactura y los servicios, y el turismo del Chimborazo atrae visitantes todo el año. Hacemos el software que ordena tu negocio y atiende a tus clientes aunque estés ocupado.',
+    needs: [
+      { sector: 'Comercio', problem: 'Ventas, inventario y facturas en sistemas separados que hay que cuadrar a mano al final del día.', fix: 'Un sistema que registra la venta, descuenta el inventario y emite la factura del SRI en el mismo paso.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Construcción', problem: 'Cotizaciones en Word, materiales en Excel y avances de obra por fotos sueltas en WhatsApp.', fix: 'Cotizaciones, materiales y avances de cada obra en un panel que también puede ver tu cliente.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Turismo y hospedaje', problem: 'Reservas por WhatsApp que se pierden de noche y cruces de fechas.', fix: 'Reservas en línea a cualquier hora, con disponibilidad real y comprobante de pago, como en el caso de Yagüi Urco.', service: 'Software web y apps móviles a la medida' },
+    ],
+    faq: [
+      { q: '¿Pueden reunirse conmigo en Riobamba?', a: 'Sí. Coordinamos una visita a tu negocio para entender cómo trabajas; el resto del proyecto lo seguimos por WhatsApp y videollamada, con avances cada semana.' },
+      { q: '¿Pueden automatizar lo que hoy hago en Excel?', a: 'Sí. Empezamos por la tarea que más tiempo te quita, por ejemplo un reporte diario o pasar pedidos de un sistema a otro, y la dejamos funcionando sola.' },
+    ],
+  },
+  {
+    slug: 'guaranda', name: 'Guaranda', province: 'Bolívar', region: 'Guaranda y Bolívar', distance: 'aquí mismo',
+    title: 'Software y páginas web en Guaranda para negocios de Bolívar | Automatiza',
+    description: 'Estamos en Guaranda. Páginas web, tiendas en línea, facturación electrónica SRI y sistemas a la medida para los negocios familiares, productores y emprendimientos de Bolívar.',
+    lead: 'Estamos en Guaranda. Aquí la mayoría de negocios son familiares: comercios, productores de lácteos y del campo, y turismo que se mueve con el Carnaval y Salinas. Te ayudamos a dar el paso a lo digital sin complicarte y a un precio que tenga sentido para tu negocio.',
+    needs: [
+      { sector: 'Comercios familiares', problem: 'Cuentas en cuaderno, fiados que se olvidan y facturas electrónicas que toman tiempo.', fix: 'Un sistema sencillo de ventas, inventario y facturación SRI que se usa desde el celular.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Productores de lácteos y del campo', problem: 'Venden solo en la zona y los pedidos de otras ciudades llegan sueltos por WhatsApp.', fix: 'Una tienda en línea para vender a otras ciudades y recibir los pedidos ordenados.', service: 'Tiendas en línea' },
+      { sector: 'Negocios que aún no aparecen en Google', problem: 'Quien busca su servicio en internet no los encuentra.', fix: 'Una página web rápida, que aparece en Google y lleva a los clientes directo a tu WhatsApp.', service: 'Páginas web informativas' },
+      { sector: 'Turismo: Carnaval, Salinas y el campo', problem: 'Hospedajes, tours y eventos que en temporada alta se llenan de mensajes y reservas a mano.', fix: 'Reservas y entradas en línea con pago y comprobante, y boletos con QR para no hacer fila, como en nuestros casos de reservas y boletería.', service: 'Software web y apps móviles a la medida' },
+    ],
+    faq: [
+      { q: '¿Puedo ir a conversar con ustedes?', a: 'Sí, estamos en Guaranda. Escríbenos por WhatsApp y coordinamos una reunión en tu negocio o donde te quede mejor.' },
+      { q: 'Nunca he tenido una página web, ¿por dónde empiezo?', a: 'Por lo más simple: una página web informativa desde $400 que te ponga en Google y lleve a tus clientes a WhatsApp. Cuando lo necesites, crecemos a una tienda o un sistema.' },
+    ],
+  },  {
+    slug: 'latacunga', name: 'Latacunga', province: 'Cotopaxi', region: 'Latacunga y Cotopaxi', distance: 'cerca de Ambato',
+    title: 'Software a medida en Latacunga: florícolas, comercio y turismo | Automatiza',
+    description: 'Software a medida para florícolas, agroexportadoras, distribuidoras, comercios y negocios turísticos de Latacunga y Cotopaxi: sistemas, facturación SRI, reservas y automatizaciones.',
+    lead: 'Cotopaxi exporta flores y productos del campo, Latacunga mueve el comercio de la provincia y el Quilotoa y el Cotopaxi atraen turistas todo el año. Hacemos el software que ordena tu operación y te ahorra horas de Excel.',
+    needs: [
+      { sector: 'Florícolas y agroexportadoras', problem: 'Cosecha, pedidos de exportación y despachos en hojas de Excel que alguien cuadra cada noche.', fix: 'Un sistema con cosecha, pedidos y despachos en un solo lugar, y reportes que llegan solos cada mañana.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Comercio y distribuidoras', problem: 'Pedidos por teléfono, rutas de entrega en papel y facturas que se hacen después, a mano.', fix: 'Pedidos, rutas e inventario conectados, con la factura del SRI emitida en el momento de la venta.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Turismo en el Quilotoa y el Cotopaxi', problem: 'Hostales y operadoras de tours que reservan por WhatsApp y pierden clientes que escriben de noche.', fix: 'Reservas en línea a cualquier hora, con cupos reales y pago con comprobante, como en el caso de Yagüi Urco.', service: 'Software web y apps móviles a la medida' },
+    ],
+    faq: [
+      { q: '¿Pueden reunirse conmigo en Latacunga?', a: 'Sí. Coordinamos una visita a tu negocio para entender cómo trabajas; el resto del proyecto lo seguimos por WhatsApp y videollamada, con avances cada semana.' },
+      { q: '¿Pueden conectar el sistema con la facturación del SRI?', a: 'Sí. Conectamos tu sistema o tu POS con la facturación electrónica, como hicimos en el caso de la boletería.' },
+    ],
+  },
+  {
+    slug: 'banos', name: 'Baños', province: 'Tungurahua', region: 'Baños de Agua Santa', distance: 'cerca de Ambato',
+    title: 'Software para turismo en Baños: reservas, tours y chatbots | Automatiza',
+    description: 'Software para hoteles, hostales, operadoras de aventura, restaurantes y atracciones de Baños de Agua Santa: reservas en línea, boletos con QR, chatbots en español e inglés y facturación SRI.',
+    lead: 'En Baños todo gira alrededor del turista: hoteles, operadoras de aventura, restaurantes y tiendas que en feriado no dan abasto. Hacemos el software que reserva, cobra y responde por ti, también de noche y en inglés.',
+    needs: [
+      { sector: 'Hoteles y hostales', problem: 'Reservas por WhatsApp y comisiones a las plataformas por cada huésped.', fix: 'Reservas en tu propio sitio con disponibilidad real y pago con comprobante, como en el caso de Yagüi Urco.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Operadoras de aventura y tours', problem: 'Cupos por horario anotados a mano, pagos por confirmar y turistas que llegan sin reserva.', fix: 'Reserva de tours con cupos por horario, pago en línea y confirmación automática por WhatsApp.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Atracciones con entrada', problem: 'Filas en la boletería en feriado y facturas que retrasan cada venta.', fix: 'Boletos con QR y factura que el cliente pide desde su celular, como en el caso de la boletería.', service: 'Software web y apps móviles a la medida' },
+      { sector: 'Restaurantes y tiendas', problem: 'Turistas que preguntan horarios, precios y ubicación a toda hora, en español e inglés.', fix: 'Un chatbot que responde en los dos idiomas, toma reservas o pedidos y te pasa solo lo importante.', service: 'Chatbot con IA' },
+    ],
+    faq: [
+      { q: '¿Pueden reunirse conmigo en Baños?', a: 'Sí. Coordinamos una visita a tu negocio para entender cómo trabajas; el resto del proyecto lo seguimos por WhatsApp y videollamada, con avances cada semana.' },
+      { q: '¿El chatbot puede atender a turistas en inglés?', a: 'Sí. Responde en español e inglés con la información de tu negocio, y cuando algo necesita a una persona, te avisa por WhatsApp.' },
+    ],
+  },
+];
+
 // WhatsApp con un mensaje distinto según desde dónde escribe la persona: así se sabe qué le interesa
 // antes de responder. Las páginas que no están en la lista usan el mensaje general.
 export const waLink = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -422,6 +510,7 @@ const waByPath: Record<string, string> = {
   [cacao.href]: 'Hola Automatiza, vi el caso de la nube de archivos en AWS y quiero pagar menos por la nube de mi empresa.',
   [boletos.href]: 'Hola Automatiza, vi el caso de facturación con QR y quiero conectar mi POS con el SRI.',
   '/privacidad': 'Hola Automatiza, tengo una consulta sobre mis datos.',
+  ...Object.fromEntries(cities.map((c) => [`/${c.slug}`, `Hola Automatiza, tengo un negocio en ${c.name} y quiero automatizar algo.`])),
 };
 export const whatsappFor = (path: string) => waLink(waByPath[path.replace(/\/+$/, '') || '/'] ?? whatsappText);
 /** Mensaje para pedir información de un servicio concreto desde su tarjeta. */
