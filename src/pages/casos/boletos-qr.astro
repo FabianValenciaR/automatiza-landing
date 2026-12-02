@@ -1,0 +1,51 @@
+---
+// Caso de éxito anónimo: boletería turística con Loyverse. Webhook, base propia, facturación electrónica y QR en cada boleto.
+import Base from '../../layouts/Base.astro';
+import CaseCards from '../../components/CaseCards.astro';
+import CaseFixes from '../../components/CaseFixes.astro';
+import CaseCompare from '../../components/CaseCompare.astro';
+import CaseClose from '../../components/CaseClose.astro';
+import '../../styles/case.css';
+import { boletos } from '../../data/site';
+
+const title = 'Caso de éxito: facturación electrónica con QR para una boletería | Automatiza';
+const description = 'Un negocio turístico vende entradas con Loyverse, que no se conecta con el SRI. Conectamos cada venta con su facturación electrónica y pusimos un QR en cada boleto para pedir la factura desde el celular.';
+---
+<Base title={title} description={description} path={boletos.href}>
+  <section class="cs-hero" aria-labelledby="cs-h">
+    <div class="container">
+      <a class="cs-back" href="/#casos"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <div class="head" data-reveal>
+        <p class="eyebrow">Caso de éxito</p>
+        <h1 id="cs-h">Del POS a la factura del SRI sin detener la fila</h1>
+        <p class="head__lead">Un negocio turístico vende sus entradas con Loyverse, un POS muy usado que no se conecta con el SRI. Conectamos cada venta con su facturación electrónica y pusimos un QR en cada boleto para que el cliente pida su factura desde el celular.</p>
+      </div>
+      <CaseCards which="boletos" level={2} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="fixes-h">
+    <div class="container">
+      <CaseFixes id="fixes-h" title="Cinco problemas, resueltos uno por uno" problems={boletos.problems} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="vs-h">
+    <div class="container">
+      <CaseCompare id="vs-h" title="¿Por qué no pedir los datos en caja?" lead="En una boletería de venta rápida, cada minuto en caja es fila. El QR saca la factura de la caja sin dejar ninguna venta sin facturar." cols={['Facturar en caja', 'QR en el boleto']} rows={boletos.compare} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="adv-h">
+    <div class="container">
+      <h2 id="adv-h" class="case__sub" data-reveal>Lo que resuelve por su cuenta</h2>
+      <ul class="perks">
+        {boletos.perks.map((a) => (
+          <li class="perk" data-reveal><h3>{a.title}</h3><p>{a.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseClose title="¿Tu POS tampoco se conecta con el SRI?" />
+</Base>

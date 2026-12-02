@@ -1,0 +1,46 @@
+---
+// Boleto inventado con QR junto a un teléfono donde el cliente pide su factura. Animado en bucle cuando la tarjeta aparece:
+// el QR se escanea, los datos se llenan y sale "Factura creada". Sin movimiento queda la composición completa y quieta.
+import Shot from './Shot.astro';
+import ClaimMock from './ClaimMock.astro';
+import '../styles/claim.css';
+
+// QR decorativo de 21×21 módulos: tres marcas de esquina y un relleno pseudoaleatorio fijo (no se puede escanear).
+const N = 21;
+let seed = 7;
+const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const finder = (x: number, y: number, ox: number, oy: number) => {
+  const dx = x - ox, dy = y - oy;
+  if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
+  const ring = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+  return ring !== 2;
+};
+const cells: string[] = [];
+for (let y = 0; y < N; y++) {
+  for (let x = 0; x < N; x++) {
+    const f = finder(x, y, 0, 0) ?? finder(x, y, N - 7, 0) ?? finder(x, y, 0, N - 7);
+    const nearFinder = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+    const on = f ?? (nearFinder ? false : rand() > 0.52);
+    if (on) cells.push(`M${x} ${y}h1v1h-1z`);
+  }
+}
+const qr = cells.join('');
+---
+<div class="tq">
+  <div class="tq__ticket" aria-hidden="true">
+    <p class="tq__brand">Boletería</p>
+    <p class="tq__meta"><span>Recibo 2-1041</span><span>10:42</span></p>
+    <p class="tq__line"><span>Entrada × 2</span><span>$10,00</span></p>
+    <p class="tq__line"><span>Parqueadero</span><span>$2,00</span></p>
+    <p class="tq__line tq__sum"><span>Total</span><span>$12,00</span></p>
+    <div class="tq__qr">
+      <svg viewBox={`-1 -1 ${N + 2} ${N + 2}`} shape-rendering="crispEdges"><path d={qr} fill="currentColor" /></svg>
+      <span class="tq__scan"></span>
+    </div>
+    <p class="tq__hint">Escanea y pide tu factura<br />Tienes 4 horas</p>
+  </div>
+  <Shot device="phone" label="Página para pedir la factura" class="tq__phone">
+    <ClaimMock animated />
+  </Shot>
+  <p class="sr-only">Boleto con un código QR. Al escanearlo, el cliente abre en su celular la página para pedir su factura, llena sus datos y la factura se crea.</p>
+</div>

@@ -1,0 +1,42 @@
+---
+// Pantalla recreada (anónima) de la página donde el cliente pide su factura después de escanear el QR del boleto.
+// Va dentro de un <Shot device="phone">. Con `animated`, los campos se llenan y aparece "Factura creada" en bucle;
+// sin movimiento se ve el formulario ya lleno.
+interface Props { animated?: boolean; }
+const { animated = false } = Astro.props;
+const fields = [
+  { label: 'Cédula o RUC', value: '1712345678' },
+  { label: 'Nombre o razón social', value: 'María Pérez' },
+  { label: 'Correo', value: 'maria@correo.com' },
+];
+---
+<div class:list={['cm', { 'cm--live': animated }]}>
+  <p class="cm__brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5l6.5-10 4 6 2.5-3.5 6 7.5z"/><circle cx="17" cy="6" r="2.2"/></svg>
+    <span>Boletería</span>
+  </p>
+  <div class="cm__card">
+    <p class="cm__label">Recibo</p>
+    <p class="cm__num">2-1041</p>
+    <p class="cm__row"><span>Entrada × 2</span><span>$10,00</span></p>
+    <p class="cm__row"><span>Parqueadero</span><span>$2,00</span></p>
+    <p class="cm__row cm__total"><span>Total</span><span>$12,00</span></p>
+  </div>
+  <div class="cm__card">
+    <p class="cm__title">Información de facturación</p>
+    {fields.map((f, i) => (
+      <div class="cm__field">
+        <span class="cm__flabel">{f.label}</span>
+        <span class="cm__input"><span class={`cm__val cm__val--${i + 1}`}>{f.value}</span></span>
+      </div>
+    ))}
+    <span class="cm__btn">Generar factura</span>
+  </div>
+  {animated && (
+    <div class="cm__done" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <strong>Factura creada</strong>
+      <span>Te la enviamos a tu correo</span>
+    </div>
+  )}
+</div>

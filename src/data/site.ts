@@ -255,13 +255,13 @@ export const cacao = {
       title: 'Todos veían todos los archivos',
       before: 'Cualquier persona con acceso a la nube podía abrir cualquier carpeta de la empresa.',
       after: 'Con IAM Identity Center cada persona entra con su propio usuario y ve solo las carpetas de su área.',
-      access: {
-        who: 'Usuario de Exportaciones',
-        folders: [
-          { name: 'Exportaciones', ok: true },
-          { name: 'Calidad', ok: true },
-          { name: 'Contabilidad', ok: false },
-          { name: 'Gerencia', ok: false },
+      list: {
+        title: 'Usuario de Exportaciones',
+        rows: [
+          { name: 'Exportaciones', tag: 'Puede ver', tone: 'ok' },
+          { name: 'Calidad', tag: 'Puede ver', tone: 'ok' },
+          { name: 'Contabilidad', tag: 'Sin acceso', tone: 'off' },
+          { name: 'Gerencia', tag: 'Sin acceso', tone: 'off' },
         ],
       },
     },
@@ -291,4 +291,92 @@ export const cacao = {
     { title: 'Sin tope de espacio', text: 'No hay un límite que obligue a cambiar de plan cuando la empresa crece.' },
   ],
   built: ['Almacenamiento en Amazon S3', 'Usuarios con IAM Identity Center', 'Permisos por persona y por área', 'Versiones de cada archivo', 'Migración desde Microsoft'],
+};
+
+// Caso de éxito anónimo: boletería turística que vende con Loyverse (sin conexión al SRI).
+// Webhook de Loyverse → base propia → facturación electrónica del cliente. QR en cada boleto para pedir la factura;
+// si nadie la pide en 4 horas, se emite a consumidor final (las de más de $50 quedan para facturación manual).
+export const boletos = {
+  client: 'Negocio turístico',
+  kind: 'Boletería de entradas · Ecuador',
+  href: '/casos/boletos-qr',
+  headline: 'Facturación electrónica para un POS que no la tenía',
+  results: [
+    { value: 4, prefix: '', suffix: ' h', label: 'para pedir la factura desde el celular', detail: 'después se emite sola a consumidor final' },
+    { value: 0, prefix: '', suffix: '', label: 'datos pedidos en caja', detail: 'el cliente los llena desde su celular' },
+    { value: 100, prefix: '', suffix: '%', label: 'de las ventas en su propia base', detail: 'ventas, cambios y reembolsos al instante' },
+    { value: 0, prefix: '', suffix: '', label: 'reembolsos facturados por error', detail: 'el reembolso marca la venta original' },
+  ],
+  resultsNote: 'Cifras del funcionamiento del sistema. El negocio prefiere no publicar su nombre ni su volumen de ventas.',
+  problems: [
+    {
+      title: 'Loyverse no se conecta con el SRI',
+      before: 'El POS registra la venta y entrega un recibo, pero no emite facturas electrónicas. Cada factura había que hacerla aparte, en otro sistema.',
+      after: 'Una API recibe cada venta de Loyverse al instante, por medio de un webhook, y la pasa al sistema de facturación electrónica del negocio.',
+      flow: ['Loyverse', 'Webhook', 'Base de datos', 'Facturación SRI'],
+    },
+    {
+      title: 'Las ventas solo existían dentro del POS',
+      before: 'Toda la información de las ventas quedaba dentro de Loyverse, sin forma de cruzarla con las facturas.',
+      after: 'Cada venta, cambio, anulación o reembolso se guarda en una base de datos propia del negocio, junto con el estado de su factura.',
+      list: {
+        title: 'Eventos recibidos hoy',
+        rows: [
+          { name: 'Venta 2-1042', tag: 'Guardada', tone: 'ok' },
+          { name: 'Venta 2-1041', tag: 'Guardada', tone: 'ok' },
+          { name: 'Cambio en 2-1039', tag: 'Actualizada', tone: 'wait' },
+          { name: 'Reembolso de 2-1038', tag: 'No se factura', tone: 'off' },
+        ],
+      },
+    },
+    {
+      title: 'Pedir datos en caja frenaba la fila',
+      before: 'En una boletería de venta rápida, pedir cédula o RUC, nombre y correo a cada cliente alargaba la fila para todos.',
+      after: 'Cada boleto sale con un QR. El cliente lo escanea y llena sus datos desde el celular, cuando quiera. El cajero solo cobra.',
+      claim: true,
+    },
+    {
+      title: 'Ventas sin datos que nadie facturaba',
+      before: 'Si el cliente no pedía factura, la venta igual tenía que facturarse, y alguien debía hacerlo a mano.',
+      after: 'Si en 4 horas nadie la pide, la factura se emite sola a consumidor final. Las ventas de más de $50, que por ley necesitan los datos del comprador, quedan en una lista para facturar a mano.',
+      list: {
+        title: 'Lo que pasa con cada venta',
+        rows: [
+          { name: 'Venta y boleto con QR', tag: '0 h', tone: 'wait' },
+          { name: 'El cliente pide su factura', tag: 'Hasta 4 h', tone: 'ok' },
+          { name: 'Factura a consumidor final', tag: 'A las 4 h', tone: 'ok' },
+          { name: 'Ventas de más de $50', tag: 'Facturación manual', tone: 'off' },
+        ],
+      },
+    },
+    {
+      title: 'Reembolsos que podían terminar facturados',
+      before: 'Si se devolvía un boleto, no había cómo saber si ya tenía factura ni cómo evitar que se facturara después.',
+      after: 'El reembolso marca la venta original y esa venta ya no se factura. Antes de devolver dinero, el cajero revisa el estado del recibo en una página propia.',
+      list: {
+        title: 'Verificar recibo · cajeros',
+        rows: [
+          { name: 'Recibo 2-1041', tag: 'Facturado', tone: 'ok' },
+          { name: 'Recibo 2-1040', tag: 'Pendiente', tone: 'wait' },
+          { name: 'Recibo 2-1038', tag: 'Reembolsado', tone: 'off' },
+        ],
+      },
+    },
+  ],
+  compare: [
+    { need: 'Tiempo en caja', generic: 'Se dictan cédula, nombre y correo', custom: 'Se cobra y se entrega el boleto' },
+    { need: 'Datos del cliente', generic: 'El cajero escribe lo que escucha', custom: 'El cliente escribe sus propios datos' },
+    { need: 'Clientes sin datos', generic: 'Hay que preguntar y esperar', custom: 'A las 4 horas, consumidor final automático' },
+    { need: 'Reembolsos', generic: 'Revisión manual', custom: 'La venta reembolsada no se factura' },
+    { need: 'Registro', generic: 'Repartido entre el POS y la facturación', custom: 'Una base propia con cada venta y su factura' },
+  ],
+  perks: [
+    { title: 'Si el SRI está lento', text: 'La factura queda en proceso y se reintenta sola cada hora. El cliente no vuelve a llenar nada.' },
+    { title: 'Límite de consumidor final', text: 'Una venta de más de $50 nunca se emite a consumidor final: espera los datos del comprador.' },
+    { title: 'Avisos protegidos', text: 'La API solo acepta avisos que llegan con la clave secreta configurada en Loyverse.' },
+    { title: 'Productos y cajas excluidos', text: 'Se puede indicar qué productos o qué cajas no se facturan por esta vía.' },
+    { title: 'Cuenta del SRI bloqueada', text: 'Si la cuenta de facturación se bloquea, las facturas esperan y salen cuando se resuelve.' },
+    { title: 'Se paga por uso', text: 'Corre en AWS con API Gateway, Lambda y Postgres: crece en temporada alta y cuesta poco en la baja.' },
+  ],
+  built: ['Webhook para Loyverse', 'Base de datos propia', 'Conexión con su facturación electrónica', 'QR en cada boleto', 'Página para pedir la factura', 'Consumidor final automático', 'Verificación para cajeros'],
 };

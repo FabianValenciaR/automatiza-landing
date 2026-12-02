@@ -1,0 +1,60 @@
+/* Caso boletería: boleto con QR, pantalla recreada para pedir la factura y flujo de una venta.
+   La pantalla usa unidades del ancho del teléfono (cqi) para verse igual en cualquier tamaño.
+   Base: composición completa y quieta. Con movimiento, un bucle de 10 s: escaneo, datos, "Factura creada". */
+
+/* Boleto + teléfono en la tarjeta */
+.case__devices:has(.tq) { padding: 0; }
+.case__mark:has(.case__pod.case__tk) { background: oklch(74% 0.12 75); color: oklch(24% 0.04 70); }
+.tq { container-type: inline-size; position: relative; display: grid; grid-template-columns: 52fr 44fr; align-items: center; gap: 5cqi; padding: 3cqi 1cqi 4cqi; }
+.tq__ticket { --paper: oklch(99.4% 0.004 90); position: relative; display: flex; flex-direction: column; gap: 1.6cqi; padding: 5cqi 5cqi 4cqi; border-radius: 1.6cqi 1.6cqi 0 0; background: var(--paper); color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: clamp(9px, 2.5cqi, 13px); line-height: 1.35; transform: rotate(-3deg); filter: drop-shadow(0 18px 28px oklch(12% 0.03 160 / 0.4)); }
+.tq__ticket::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2cqi; background: conic-gradient(from 135deg at 50% 0, var(--paper) 90deg, transparent 0) 0 0 / 4cqi 100% repeat-x; }
+.tq__ticket p { margin: 0; }
+.tq__brand { padding-bottom: 1.6cqi; border-bottom: 1px dashed var(--sand-2); text-align: center; font-weight: 700; font-size: 1.2em; letter-spacing: 0.14em; text-transform: uppercase; }
+.tq__meta, .tq__line { display: flex; justify-content: space-between; gap: 2cqi; }
+.tq__meta { color: var(--muted); }
+.tq__sum { padding-top: 1.6cqi; border-top: 1px dashed var(--sand-2); font-weight: 700; }
+.tq__qr { position: relative; width: 62%; aspect-ratio: 1; margin: 2cqi auto 0; color: var(--ink); }
+.tq__qr svg { display: block; width: 100%; height: 100%; }
+.tq__scan { position: absolute; left: -6%; right: -6%; top: 0; height: 2px; border-radius: 2px; background: var(--green-bright); box-shadow: 0 0 10px 2px oklch(72% 0.17 155 / 0.6); opacity: 0; }
+.tq__hint { text-align: center; color: var(--ink-2); }
+
+/* Pantalla para pedir la factura (dentro de un teléfono) */
+.cm { position: relative; flex: 1; display: flex; flex-direction: column; gap: 3cqi; min-height: 0; overflow: hidden; padding: 3cqi 5cqi 5cqi; background: oklch(96.5% 0.01 80); color: var(--ink); font-size: 4cqi; line-height: 1.3; text-align: left; }
+.cm p { margin: 0; }
+.cm__brand { display: flex; align-items: center; justify-content: center; gap: 2cqi; padding: 1.5cqi 0; color: oklch(42% 0.09 230); font-size: 4.8cqi; font-weight: 700; }
+.cm__brand svg { width: 7.5cqi; height: 7.5cqi; }
+.cm__card { display: flex; flex-direction: column; gap: 1.8cqi; padding: 4.5cqi; border: 1px solid var(--line); border-radius: 4cqi; background: var(--surface); }
+.cm__label { color: var(--muted); font-size: 3cqi; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.cm__num { margin-bottom: 1cqi; font-size: 6.2cqi; font-weight: 700; }
+.cm__row { display: flex; justify-content: space-between; gap: 2cqi; color: var(--ink-2); font-size: 3.6cqi; }
+.cm__total { padding-top: 1.8cqi; border-top: 1px solid var(--line); color: var(--ink); font-weight: 700; }
+.cm__title { margin-bottom: 0.5cqi; font-size: 4.4cqi; font-weight: 700; }
+.cm__field { display: flex; flex-direction: column; gap: 1cqi; }
+.cm__flabel { color: var(--ink-2); font-size: 3.2cqi; font-weight: 600; }
+.cm__input { display: block; height: 9cqi; padding: 0 2.8cqi; overflow: hidden; border: 1px solid var(--line); border-radius: 2.4cqi; background: oklch(99.6% 0 0); font-size: 3.7cqi; line-height: 9cqi; white-space: nowrap; }
+.cm__val { display: inline-block; }
+.cm__btn { display: block; margin-top: 1.5cqi; padding: 2.8cqi; border-radius: 2.6cqi; background: oklch(45% 0.1 230); color: oklch(99% 0.005 230); font-size: 3.9cqi; font-weight: 700; text-align: center; }
+.cm__done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqi; padding: 6cqi; background: oklch(98% 0.012 160 / 0.97); text-align: center; opacity: 0; }
+.cm__done svg { width: 17cqi; height: 17cqi; padding: 3.5cqi; border-radius: 50%; background: var(--green); color: var(--green-ink); }
+.cm__done strong { font-size: 5.6cqi; }
+.cm__done span { color: var(--ink-2); font-size: 3.8cqi; }
+
+html.motion .is-in .tq__scan { animation: tq-scan 10s linear infinite; }
+html.motion .is-in .cm--live .cm__val--1 { animation: cm-f1 10s linear infinite; }
+html.motion .is-in .cm--live .cm__val--2 { animation: cm-f2 10s linear infinite; }
+html.motion .is-in .cm--live .cm__val--3 { animation: cm-f3 10s linear infinite; }
+html.motion .is-in .cm--live .cm__btn { animation: cm-btn 10s var(--ease-out) infinite; }
+html.motion .is-in .cm--live .cm__done { animation: cm-done 10s var(--ease-out) infinite; }
+@keyframes tq-scan { 0%, 2% { opacity: 0; top: 0; } 4% { opacity: 1; } 17% { opacity: 1; top: 100%; } 19%, 100% { opacity: 0; top: 100%; } }
+@keyframes cm-f1 { 0%, 23% { clip-path: inset(0 100% 0 0); } 29%, 93% { clip-path: inset(0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes cm-f2 { 0%, 31% { clip-path: inset(0 100% 0 0); } 37%, 93% { clip-path: inset(0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes cm-f3 { 0%, 39% { clip-path: inset(0 100% 0 0); } 46%, 93% { clip-path: inset(0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes cm-btn { 0%, 51%, 57%, 100% { transform: none; } 54% { transform: scale(0.95); } }
+@keyframes cm-done { 0%, 58% { opacity: 0; transform: scale(0.97); } 63%, 90% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+
+/* Recorrido de una venta (problema 1) */
+.fix__flow { display: grid; gap: var(--space-lg); margin: 0; padding: var(--space-xl); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-app); list-style: none; }
+.fix__flow li { position: relative; display: flex; align-items: center; gap: var(--space-md); color: var(--ink); font-size: var(--text-lg); font-weight: 600; }
+.fix__flow li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 100%; height: var(--space-lg); border-left: 2px dashed var(--sand-2); }
+.fix__dot { display: grid; flex-shrink: 0; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mint-2); color: var(--forest); font-weight: 700; font-variation-settings: "wdth" 125; }
+.fix__flow li:last-child .fix__dot { background: var(--green); color: var(--green-ink); }

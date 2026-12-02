@@ -1,6 +1,6 @@
 ---
 // Captura de pantalla dentro de un marco de navegador (escritorio), de teléfono o de correo.
-// Sin `src` muestra un esqueleto neutro. Con `src` busca también la versión @2x junto a la imagen.
+// Con contenido entre etiquetas lo muestra dentro del marco (pantallas recreadas en HTML). Sin `src` ni contenido, un esqueleto neutro. Con `src` busca también la versión @2x junto a la imagen.
 // En correos, `w`/`h` dan la proporción real; si es muy alto se recorta por arriba.
 interface Props {
   label: string;
@@ -12,6 +12,7 @@ interface Props {
   class?: string;
 }
 const { label, device, src, url, w, h, class: cls } = Astro.props;
+const inner = Astro.slots.has('default');
 const bar = url ?? (device === 'email' ? 'Correo · Yagüi Urco' : 'yaguiurco.com');
 const dims = { desktop: [1440, 900], phone: [390, 844], email: [w ?? 760, h ?? 800] }[device];
 const srcset = src ? `${src} 1x, ${src.replace(/\.webp$/, '@2x.webp')} 2x` : undefined;
@@ -35,6 +36,8 @@ const ratio = device === 'email' ? `--ratio: ${dims[0]} / ${Math.min(dims[1], Ma
       )}
       {src ? (
         <img src={src} srcset={srcset} width={dims[0]} height={dims[1]} alt={label} loading="lazy" decoding="async" />
+      ) : inner ? (
+        <slot />
       ) : (
         <div class="shot__skeleton" aria-hidden="true">
           <i style="--w: 46%"></i><i style="--w: 72%"></i>
