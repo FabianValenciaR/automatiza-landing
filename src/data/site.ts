@@ -28,7 +28,7 @@ export const services = [
     text: 'Para WhatsApp o tu web. Responde, agenda citas y toma pedidos mientras duermes.',
     includes: '1 canal (WhatsApp o tu web) con la información de tu negocio.',
     price: 300,
-    note: 'más desde $49 al mes',
+    note: 'más $50 al mes por soporte',
   },
   {
     title: 'Deja de hacer tareas repetitivas',
@@ -46,19 +46,17 @@ export const services = [
   },
   {
     title: 'El sistema que tu negocio necesita',
-    what: 'Software web a la medida',
-    text: 'Inventarios, citas, portales para clientes. Hecho a tu medida, no al revés.',
-    includes: '1 sistema con panel de administración y usuarios con permisos.',
+    what: 'Software web y apps móviles a la medida',
+    text: 'Inventarios, citas, portales para clientes, en la web o en el celular. Hecho a tu medida, no al revés.',
+    includes: '1 sistema web o app (iOS y Android) con panel de administración y usuarios con permisos.',
     price: 2000,
-    // Segundo precio en la misma tarjeta: la app móvil es el mismo sistema, en el celular.
-    extra: { what: 'App para iOS y Android', price: 3000 },
   },
 ];
 
 /** Mantenimiento mensual (servidor, copias de seguridad, ajustes y soporte), desde. */
 export const maintenanceFrom = 50;
-/** Servicio mensual del chatbot (IA y servidor), desde. Los mensajes de WhatsApp los cobra Meta aparte. */
-export const chatbotMonthlyFrom = 49;
+/** Soporte mensual del chatbot. Los mensajes de WhatsApp los cobra Meta aparte. */
+export const chatbotMonthlyFrom = 50;
 
 export const steps = [
   { title: 'Conversamos', text: '30 minutos gratis para entender qué te quita tiempo.' },
@@ -86,7 +84,7 @@ export const faq = [
   },
   {
     q: '¿Hay costos mensuales?',
-    a: 'Solo si tu solución los necesita. El mantenimiento (servidor, copias de seguridad, ajustes y soporte) va desde $50 al mes; un chatbot con IA, desde $49 al mes, más los mensajes de WhatsApp que cobra Meta. Te los mostramos desde la propuesta, sin sorpresas.',
+    a: 'Solo si tu solución los necesita. El mantenimiento (servidor, copias de seguridad, ajustes y soporte) va desde $50 al mes; un chatbot con IA, $50 al mes por soporte, más los mensajes de WhatsApp que cobra Meta. Te los mostramos desde la propuesta, sin sorpresas.',
   },
   {
     q: '¿Trabajan solo en Ecuador?',

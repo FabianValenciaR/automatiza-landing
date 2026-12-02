@@ -38,10 +38,7 @@ const org = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Servicios',
-    itemListElement: services.flatMap((s) => [
-      { what: s.what, text: s.text, price: s.price },
-      ...(s.extra ? [{ what: s.extra.what, text: s.text, price: s.extra.price }] : []),
-    ]).map((s) => ({
+    itemListElement: services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.what, description: s.text },
       priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'USD', valueAddedTaxIncluded: false },

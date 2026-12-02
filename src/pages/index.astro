@@ -129,7 +129,6 @@ const proof = [
                 <p>{web.text}</p>
                 <p class="card__incl"><span>Incluye:</span> {web.includes}</p>
                 <p class="price"><span>{web.what}, desde</span> <strong>{money(web.price)}</strong></p>
-                {web.extra && <p class="price price--extra"><span>{web.extra.what}, desde</span> <strong>{money(web.extra.price)}</strong></p>}
                 <a class="card__cta" href={whatsappService(web.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
