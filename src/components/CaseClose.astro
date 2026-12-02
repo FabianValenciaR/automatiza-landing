@@ -1,0 +1,19 @@
+---
+// Cierre de las páginas de caso: invitación a escribir o agendar.
+import { contact } from '../data/site';
+
+interface Props { title?: string; }
+const { title = '¿Tu negocio tiene un proceso así de manual?' } = Astro.props;
+---
+<section class="close" aria-labelledby="close-h">
+  <div class="container">
+    <div class="close__card" data-reveal data-loop>
+      <h2 id="close-h">{title}</h2>
+      <p class="close__lead">Cuéntanos cómo trabajas hoy y te decimos qué se puede automatizar.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--light" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn btn--ghost" href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada de 30 min</a>
+      </div>
+    </div>
+  </div>
+</section>

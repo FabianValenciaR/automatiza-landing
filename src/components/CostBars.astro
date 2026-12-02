@@ -1,0 +1,19 @@
+---
+// Comparación de costo anual en barras horizontales. Una sola medida: nombre y valor escritos junto a cada barra.
+// Sin JS las barras se ven completas; con movimiento crecen al aparecer la tarjeta.
+interface Props { rows: { name: string; value: number; label: string }[]; caption: string; }
+const { rows, caption } = Astro.props;
+const max = Math.max(...rows.map((r) => r.value));
+---
+<figure class="cost">
+  <figcaption class="cost__cap">{caption}</figcaption>
+  <ul class="cost__rows">
+    {rows.map((r, i) => (
+      <li class:list={['cost__row', { 'is-low': r.value !== max }]}>
+        <span class="cost__name">{r.name}</span>
+        <span class="cost__val">{r.label}<small> al año</small></span>
+        <span class="cost__track"><span class="cost__bar" style={`--v: ${(r.value / max).toFixed(3)}; --i: ${i}`}></span></span>
+      </li>
+    ))}
+  </ul>
+</figure>

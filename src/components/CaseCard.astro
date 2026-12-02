@@ -1,32 +1,33 @@
 ---
-// Tarjeta de resultados de Yagüi Urco: cliente, lo construido, capturas y cifras. Se usa en la portada y en la página del caso.
-import Shot from './Shot.astro';
-import { yaguiUrco } from '../data/site';
-
-interface Props { level?: 2 | 3; }
-const { level = 3 } = Astro.props;
+// Tarjeta de resultados de un caso de éxito: cliente, lo construido, una imagen y cuatro cifras.
+// Se usa en la portada y en la página de cada caso. La marca y la imagen entran por slots.
+interface Result { value: number; prefix: string; suffix: string; label: string; detail: string; }
+interface Props {
+  c: { client: string; kind: string; headline: string; built: string[]; results: Result[]; resultsNote: string };
+  level?: 2 | 3;
+}
+const { c, level = 3 } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 ---
 <div class="case__card" data-reveal>
   <div class="case__intro">
-    <p class="case__client"><span class="case__mark" aria-hidden="true">YU</span><span><strong>{yaguiUrco.client}</strong><small>{yaguiUrco.kind}</small></span></p>
-    <H>Un sistema de reservas a la medida, no una plataforma genérica</H>
+    <p class="case__client"><span class="case__mark" aria-hidden="true"><slot name="mark" /></span><span><strong>{c.client}</strong><small>{c.kind}</small></span></p>
+    <H>{c.headline}</H>
     <ul class="case__built" aria-label="Lo que construimos">
-      {yaguiUrco.built.map((b) => <li>{b}</li>)}
+      {c.built.map((b) => <li>{b}</li>)}
     </ul>
     <slot />
   </div>
   <div class="case__devices">
-    <Shot device="desktop" label="Sitio de reservas de Yagüi Urco" src="/casos/yagui-urco/01-reserva-escritorio-precio.webp" class="case__desk" />
-    <Shot device="phone" label="Ficha de alojamiento en el celular" src="/casos/yagui-urco/01-reserva-celular-ficha.webp" class="case__phone" />
+    <slot name="visual" />
   </div>
   <dl class="case__results">
-    {yaguiUrco.results.map((r) => (
+    {c.results.map((r) => (
       <div>
         <dt><span data-count={r.value} data-prefix={r.prefix} data-suffix={r.suffix}>{r.prefix}{r.value}{r.suffix}</span></dt>
         <dd><strong>{r.label}</strong>{r.detail}</dd>
       </div>
     ))}
   </dl>
-  <p class="case__note">{yaguiUrco.resultsNote}</p>
+  <p class="case__note">{c.resultsNote}</p>
 </div>

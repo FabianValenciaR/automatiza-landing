@@ -1,0 +1,53 @@
+---
+// Caso de éxito anónimo: una empresa de cacao dejó de pagar Microsoft por persona y pasó sus archivos a AWS.
+import Base from '../../layouts/Base.astro';
+import CaseCards from '../../components/CaseCards.astro';
+import CaseFixes from '../../components/CaseFixes.astro';
+import CaseCompare from '../../components/CaseCompare.astro';
+import CaseClose from '../../components/CaseClose.astro';
+import '../../styles/case.css';
+import { cacao } from '../../data/site';
+
+const title = 'Caso de éxito: nube de archivos en AWS para una empresa de cacao | Automatiza';
+const description = 'Una empresa exportadora de cacao pasó sus archivos de Microsoft a AWS: cerca de 90% menos en costo, permisos por persona y espacio que crece sin cambiar de plan.';
+---
+<Base title={title} description={description} path={cacao.href}>
+  <section class="cs-hero" aria-labelledby="cs-h">
+    <div class="container">
+      <a class="cs-back" href="/#casos"><span aria-hidden="true">←</span> Volver a Automatiza</a>
+      <div class="head" data-reveal>
+        <p class="eyebrow">Caso de éxito</p>
+        <h1 id="cs-h">De pagar por persona a pagar solo lo que se usa</h1>
+        <p class="head__lead">Una empresa exportadora de cacao con 25 personas guardaba sus archivos en Microsoft. Movimos todo a AWS: cada persona ve solo lo suyo y la empresa paga por lo que guarda.</p>
+      </div>
+      <CaseCards which="cacao" level={2} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="fixes-h">
+    <div class="container">
+      <CaseFixes id="fixes-h" title="Cuatro problemas, resueltos uno por uno" problems={cacao.problems} />
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="vs-h">
+    <div class="container">
+      <CaseCompare id="vs-h" title="Microsoft 365 contra AWS, con 25 personas" lead="Microsoft les pedía dejar el plan familiar y pasar a uno empresarial. Esta es la cuenta con el plan del medio, Business Standard, y 1 TB de archivos." cols={['Microsoft 365 Business Standard', 'AWS: S3 + IAM Identity Center']} rows={cacao.compare}>
+        <p class="vs__foot">{cacao.costNote} El correo sigue en Microsoft solo para quien lo necesita y no entra en ninguno de los dos lados.</p>
+      </CaseCompare>
+    </div>
+  </section>
+
+  <section class="cs-section" aria-labelledby="adv-h">
+    <div class="container">
+      <h2 id="adv-h" class="case__sub" data-reveal>Lo que suma Amazon S3</h2>
+      <ul class="perks">
+        {cacao.advantages.map((a) => (
+          <li class="perk" data-reveal><h3>{a.title}</h3><p>{a.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseClose title="¿Tu empresa paga licencias que casi no se usan?" />
+</Base>

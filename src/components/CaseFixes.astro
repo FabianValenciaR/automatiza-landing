@@ -1,0 +1,43 @@
+---
+// Problemas de un caso con su antes y ahora. Al lado va una captura, una cifra o un ejemplo de permisos.
+import Shot from './Shot.astro';
+
+interface Problem {
+  title: string; before: string; after: string;
+  shot?: { label: string; device: string; src?: string; w?: number; h?: number };
+  stat?: { value: string; label: string };
+  access?: { who: string; folders: { name: string; ok: boolean }[] };
+}
+interface Props { problems: Problem[]; title: string; id: string; }
+const { problems, title, id } = Astro.props;
+---
+<h2 id={id} class="case__sub" data-reveal>{title}</h2>
+<ol class="fixes">
+  {problems.map((p, i) => (
+    <li class="fix" data-reveal>
+      <div class="fix__text">
+        <span class="fix__num" aria-hidden="true">{i + 1}</span>
+        <h3 class="fix__title">{p.title}</h3>
+        <div class="fix__before"><span class="fix__tag">Antes</span><p>{p.before}</p></div>
+        <div class="fix__after"><span class="fix__tag">Ahora</span><p>{p.after}</p></div>
+      </div>
+      {p.shot && <Shot {...p.shot} device={p.shot.device as 'desktop' | 'phone' | 'email'} class="fix__shot" />}
+      {p.stat && (
+        <p class="fix__stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>
+      )}
+      {p.access && (
+        <div class="fix__access">
+          <p class="fix__who">{p.access.who}</p>
+          <ul>
+            {p.access.folders.map((f) => (
+              <li class:list={{ 'is-off': !f.ok }}>
+                <span>{f.name}</span>
+                <span class="fix__perm">{f.ok ? 'Puede ver' : 'Sin acceso'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  ))}
+</ol>

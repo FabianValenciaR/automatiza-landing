@@ -164,6 +164,8 @@ export const team = [
 export const yaguiUrco = {
   client: 'Yagüi Urco',
   kind: 'Glamping, suites y camping · Ecuador',
+  href: '/casos/yagui-urco',
+  headline: 'Un sistema de reservas a la medida, no una plataforma genérica',
   results: [
     { value: 60, prefix: '+', suffix: '%', label: 'de ingresos', detail: 'frente a la temporada anterior' },
     { value: 50, prefix: '+', suffix: '%', label: 'de reservas confirmadas', detail: 'frente a la temporada anterior' },
@@ -214,4 +216,79 @@ export const yaguiUrco = {
     { need: 'Clientes y marca', generic: 'El cliente pertenece a la plataforma', custom: 'Su sitio, su marca y su base de clientes' },
   ],
   built: ['Sitio de reservas en español e inglés', 'Panel de administración', 'Disponibilidad en tiempo real', 'Pagos con comprobante', 'Correos automáticos', 'Reportes de ingresos', 'Datos de facturación SRI'],
+};
+
+// Caso de éxito anónimo: empresa de cacao que pasó de Microsoft a AWS.
+// Costos estimados con precios públicos de lista (diciembre de 2026): Microsoft 365 Business Standard $14 por usuario al mes
+// y S3 Standard $0,023 por GB al mes (us-east-1). 1 TB: $23,55 + versiones, solicitudes y descargas (~$6). Identity Center sin costo.
+export const cacao = {
+  client: 'Empresa exportadora de cacao',
+  kind: 'Agroindustria · Ecuador · 25 personas',
+  href: '/casos/nube-cacao',
+  headline: 'Una nube de archivos que cobra por uso, no por persona',
+  results: [
+    { value: 90, prefix: '−', suffix: '%', label: 'en costo de la nube', detail: 'estimado con 25 personas y 1 TB' },
+    { value: 0, prefix: '$', suffix: '', label: 'por cada persona nueva', detail: 'se paga por lo que se guarda' },
+    { value: 1, prefix: '', suffix: ' TB', label: 'de archivos por unos $24 al mes', detail: 'y crece sin cambiar de plan' },
+    { value: 25, prefix: '', suffix: '', label: 'personas con acceso a su medida', detail: 'cada una ve solo las carpetas de su área' },
+  ],
+  resultsNote: 'Estimación con precios públicos de diciembre de 2026. El correo sigue en Microsoft solo para quien lo usa y no entra en la comparación.',
+  // Costo anual para el gráfico de la tarjeta.
+  yearly: [
+    { name: 'Microsoft 365 Business Standard', value: 4200, label: '$4.200' },
+    { name: 'AWS: S3 + IAM Identity Center', value: 360, label: '≈ $360' },
+  ],
+  problems: [
+    {
+      title: 'Pagar por cada usuario, aunque casi no entre',
+      before: 'Microsoft cobra una licencia por persona. Para dejar el plan familiar y pasar a uno empresarial, los 25 empleados necesitaban la suya, aunque algunos abrieran un archivo al mes.',
+      after: 'En AWS se paga por los GB guardados y lo que realmente se usa. Sumar a una persona nueva no cambia la factura.',
+      stat: { value: '$0', label: 'por cada persona nueva' },
+    },
+    {
+      title: 'Espacio limitado y un salto de precio para tener más',
+      before: 'El espacio venía fijo con el plan. Para guardar más, había que pasar a un plan con un costo muy distinto.',
+      after: 'Amazon S3 crece con los archivos de la empresa. Cada GB extra cuesta centavos y nunca hay que cambiar de plan.',
+      stat: { value: '$0,023', label: 'por GB al mes, sin cambiar de plan' },
+    },
+    {
+      title: 'Todos veían todos los archivos',
+      before: 'Cualquier persona con acceso a la nube podía abrir cualquier carpeta de la empresa.',
+      after: 'Con IAM Identity Center cada persona entra con su propio usuario y ve solo las carpetas de su área.',
+      access: {
+        who: 'Usuario de Exportaciones',
+        folders: [
+          { name: 'Exportaciones', ok: true },
+          { name: 'Calidad', ok: true },
+          { name: 'Contabilidad', ok: false },
+          { name: 'Gerencia', ok: false },
+        ],
+      },
+    },
+    {
+      title: 'Permisos especiales solo en otro plan',
+      before: 'Para dar accesos distintos según la persona había que contratar otro plan.',
+      after: 'Los permisos por persona y por área vienen incluidos en AWS, sin costo extra y sin cambiar de plan.',
+      stat: { value: 'Incluido', label: 'permisos por persona y por área' },
+    },
+  ],
+  // Comparación con 25 personas y 1 TB. Sin el correo, que se quedó en Microsoft solo para quien lo usa.
+  compare: [
+    { need: 'Cómo se cobra', generic: 'Una licencia por persona, la use o no', custom: 'Por GB guardado y por uso real' },
+    { need: 'Al mes, 25 personas', generic: '$350', custom: '≈ $30' },
+    { need: 'Al año', generic: '$4.200', custom: '≈ $360' },
+    { need: 'Una persona más', generic: '+$14 al mes', custom: '$0' },
+    { need: 'Más espacio', generic: 'Espacio fijo por licencia; ampliar tiene costo aparte', custom: '$0,023 por GB al mes, sin topes' },
+    { need: 'Permisos', generic: 'Controles avanzados en planes superiores', custom: 'Por persona y por carpeta, incluidos' },
+  ],
+  costNote: 'Precios de lista de diciembre de 2026. Microsoft 365 Business Standard: $14 por usuario al mes con compromiso anual. AWS: 1 TB en S3 Standard ($23,55) más versiones, solicitudes y descargas (≈ $6); IAM Identity Center no tiene costo.',
+  advantages: [
+    { title: 'Versiones de cada archivo', text: 'Si alguien borra o daña un Excel, se recupera la versión anterior en segundos.' },
+    { title: '99,999999999% de durabilidad', text: 'S3 guarda cada archivo en varias ubicaciones físicas para que no se pierda.' },
+    { title: 'Lo viejo cuesta menos', text: 'Una regla pasa sola los archivos que nadie abre a almacenamiento de archivo, por una fracción del precio.' },
+    { title: 'Registro de accesos', text: 'Se puede activar un registro de quién abrió, subió o borró cada archivo, y cuándo.' },
+    { title: 'Cifrado por defecto', text: 'Los archivos se guardan cifrados y viajan cifrados entre la nube y la computadora.' },
+    { title: 'Sin tope de espacio', text: 'No hay un límite que obligue a cambiar de plan cuando la empresa crece.' },
+  ],
+  built: ['Almacenamiento en Amazon S3', 'Usuarios con IAM Identity Center', 'Permisos por persona y por área', 'Versiones de cada archivo', 'Migración desde Microsoft'],
 };

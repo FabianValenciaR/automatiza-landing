@@ -1,0 +1,27 @@
+---
+// Las tarjetas de cada caso con su marca e imagen. Las comparten la portada y las páginas de caso.
+import CaseCard from './CaseCard.astro';
+import Shot from './Shot.astro';
+import CostBars from './CostBars.astro';
+import { yaguiUrco, cacao } from '../data/site';
+
+interface Props { which: 'yagui' | 'cacao'; level?: 2 | 3; more?: boolean; }
+const { which, level = 3, more = false } = Astro.props;
+---
+{which === 'yagui' && (
+  <CaseCard c={yaguiUrco} level={level}>
+    <Fragment slot="mark">YU</Fragment>
+    <Fragment slot="visual">
+      <Shot device="desktop" label="Sitio de reservas de Yagüi Urco" src="/casos/yagui-urco/01-reserva-escritorio-precio.webp" class="case__desk" />
+      <Shot device="phone" label="Ficha de alojamiento en el celular" src="/casos/yagui-urco/01-reserva-celular-ficha.webp" class="case__phone" />
+    </Fragment>
+    {more && <a class="btn btn--light case__more" href={yaguiUrco.href}>Ver el caso completo</a>}
+  </CaseCard>
+)}
+{which === 'cacao' && (
+  <CaseCard c={cacao} level={level}>
+    <svg slot="mark" class="case__pod" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5c4.2 2.6 6 6.2 6 9.5s-1.8 6.9-6 9.5c-4.2-2.6-6-6.2-6-9.5s1.8-6.9 6-9.5z"/><path d="M12 3v18M9 5.5c-.8 2-1.2 4.2-1.2 6.5s.4 4.5 1.2 6.5M15 5.5c.8 2 1.2 4.2 1.2 6.5s-.4 4.5-1.2 6.5"/></svg>
+    <CostBars slot="visual" rows={cacao.yearly} caption="Costo anual estimado · 25 personas y 1 TB" />
+    {more && <a class="btn btn--light case__more" href={cacao.href}>Ver el caso completo</a>}
+  </CaseCard>
+)}

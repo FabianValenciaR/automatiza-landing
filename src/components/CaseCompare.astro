@@ -1,0 +1,26 @@
+---
+// Tabla de comparación de un caso: necesidad, la opción anterior y la nuestra. En celular pasa a tarjetas.
+interface Props {
+  id: string; title: string; lead: string;
+  cols: [string, string];
+  rows: { need: string; generic: string; custom: string }[];
+}
+const { id, title, lead, cols, rows } = Astro.props;
+---
+<div class="vs" data-reveal>
+  <div class="vs__head">
+    <h2 id={id}>{title}</h2>
+    <p>{lead}</p>
+  </div>
+  <table class="vs__table">
+    <thead>
+      <tr><th scope="col"><span class="sr-only">Necesidad</span></th><th scope="col">{cols[0]}</th><th scope="col">{cols[1]}</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((c) => (
+        <tr><th scope="row">{c.need}</th><td data-label={cols[0]}>{c.generic}</td><td>{c.custom}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <slot />
+</div>
