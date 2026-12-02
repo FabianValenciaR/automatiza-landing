@@ -26,28 +26,39 @@ export const services = [
     title: 'Atiende a tus clientes a toda hora',
     what: 'Chatbot con IA',
     text: 'Para WhatsApp o tu web. Responde, agenda citas y toma pedidos mientras duermes.',
+    includes: '1 canal (WhatsApp o tu web) con la información de tu negocio.',
     price: 300,
-    note: 'más mantenimiento mensual',
+    note: 'más desde $49 al mes',
   },
   {
     title: 'Deja de hacer tareas repetitivas',
     what: 'Automatizaciones',
     text: 'Facturas, reportes, pedidos y datos que hoy copias a mano de un sistema a otro.',
+    includes: '1 flujo entre 2 sistemas, por ejemplo tus ventas y tu facturación.',
     price: 200,
   },
   {
     title: 'Un asistente que resuelve procesos',
     what: 'Agentes de IA',
     text: 'Califica clientes, lee documentos y toma decisiones simples por ti.',
-    price: 500,
+    includes: '1 agente con una tarea definida y acompañamiento al arrancar.',
+    price: 800,
   },
   {
     title: 'El sistema que tu negocio necesita',
     what: 'Software web a la medida',
     text: 'Inventarios, citas, portales para clientes. Hecho a tu medida, no al revés.',
-    price: 1000,
+    includes: '1 sistema con panel de administración y usuarios con permisos.',
+    price: 2000,
+    // Segundo precio en la misma tarjeta: la app móvil es el mismo sistema, en el celular.
+    extra: { what: 'App para iOS y Android', price: 3000 },
   },
 ];
+
+/** Mantenimiento mensual (servidor, copias de seguridad, ajustes y soporte), desde. */
+export const maintenanceFrom = 50;
+/** Servicio mensual del chatbot (IA y servidor), desde. Los mensajes de WhatsApp los cobra Meta aparte. */
+export const chatbotMonthlyFrom = 49;
 
 export const steps = [
   { title: 'Conversamos', text: '30 minutos gratis para entender qué te quita tiempo.' },
@@ -75,11 +86,11 @@ export const faq = [
   },
   {
     q: '¿Hay costos mensuales?',
-    a: 'Solo si tu solución los necesita: el servidor, el uso de la IA de un chatbot o el mantenimiento. Te los mostramos desde la propuesta, sin sorpresas.',
+    a: 'Solo si tu solución los necesita. El mantenimiento (servidor, copias de seguridad, ajustes y soporte) va desde $50 al mes; un chatbot con IA, desde $49 al mes, más los mensajes de WhatsApp que cobra Meta. Te los mostramos desde la propuesta, sin sorpresas.',
   },
   {
     q: '¿Trabajan solo en Ecuador?',
-    a: 'Estamos en Ecuador y atendemos negocios de todo el país. Como trabajamos por videollamada y WhatsApp, también podemos ayudarte si estás en otro lugar.',
+    a: 'Estamos en Guaranda, Ecuador, y atendemos negocios de todo el país. Como trabajamos por videollamada y WhatsApp, también podemos ayudarte si estás en otro lugar.',
   },
 ];
 
@@ -388,3 +399,19 @@ export const boletos = {
   ],
   built: ['Webhook para Loyverse', 'Base de datos propia', 'Conexión con su facturación electrónica', 'QR en cada boleto', 'Página para pedir la factura', 'Consumidor final automático', 'Verificación para cajeros'],
 };
+
+// WhatsApp con un mensaje distinto según desde dónde escribe la persona: así se sabe qué le interesa
+// antes de responder. Las páginas que no están en la lista usan el mensaje general.
+export const waLink = (text: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+const waByPath: Record<string, string> = {
+  '/casos': 'Hola Automatiza, vi sus casos de éxito y quiero algo parecido para mi negocio.',
+  [yaguiUrco.href]: 'Hola Automatiza, vi el caso del sistema de reservas de Yagüi Urco y quiero algo parecido para mi negocio.',
+  [cacao.href]: 'Hola Automatiza, vi el caso de la nube de archivos en AWS y quiero pagar menos por la nube de mi empresa.',
+  [boletos.href]: 'Hola Automatiza, vi el caso de facturación con QR y quiero conectar mi POS con el SRI.',
+  '/privacidad': 'Hola Automatiza, tengo una consulta sobre mis datos.',
+};
+export const whatsappFor = (path: string) => waLink(waByPath[path.replace(/\/+$/, '') || '/'] ?? whatsappText);
+/** Mensaje para pedir información de un servicio concreto desde su tarjeta. */
+export const whatsappService = (what: string) => waLink(`Hola Automatiza, me interesa: ${what}. ¿Me cuentan más?`);
+/** Precio en dólares con punto de miles, como se escribe en Ecuador: $1.000. */
+export const money = (n: number) => `$${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;

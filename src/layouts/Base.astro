@@ -2,7 +2,7 @@
 // Estructura común de las páginas públicas: cabecera, menú, pie y animaciones de aparición.
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { contact, brand, social, services, yaguiUrco, cacao, boletos } from '../data/site';
+import { contact, brand, social, services, yaguiUrco, cacao, boletos, whatsappFor } from '../data/site';
 
 interface Props {
   title: string;
@@ -31,23 +31,27 @@ const org = {
   slogan: brand.slogan,
   description: 'Software a medida para pymes en Ecuador: sistemas web, apps móviles, automatizaciones, chatbots y agentes de IA, facturación electrónica SRI e integraciones.',
   areaServed: { '@type': 'Country', name: 'Ecuador' },
-  address: { '@type': 'PostalAddress', addressCountry: 'EC' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Guaranda', addressRegion: 'Bolívar', addressCountry: 'EC' },
   knowsLanguage: 'es',
   priceRange: '$$',
   ...(socialLive.length ? { sameAs: socialLive.map((s) => s.url) } : {}),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Servicios',
-    itemListElement: services.map((s) => ({
+    itemListElement: services.flatMap((s) => [
+      { what: s.what, text: s.text, price: s.price },
+      ...(s.extra ? [{ what: s.extra.what, text: s.text, price: s.extra.price }] : []),
+    ]).map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.what, description: s.text },
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'USD' },
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'USD', valueAddedTaxIncluded: false },
     })),
   },
 };
 const year = new Date().getFullYear();
 // En la portada los enlaces del menú son anclas; en las demás páginas vuelven a la portada.
 const home = path === '/' ? '' : '/';
+const wa = whatsappFor(path);
 
 ---
 <!doctype html>
@@ -116,7 +120,7 @@ const home = path === '/' ? '' : '/';
           <a href="/casos" aria-current={path === '/casos' ? 'page' : path.startsWith('/casos') ? 'true' : undefined}>Casos de éxito</a>
           <a href={`${home}#preguntas`}>Preguntas</a>
         </nav>
-        <a class="btn btn--primary btn--sm nav__cta" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos</a>
+        <a class="btn btn--primary btn--sm nav__cta" href={wa} target="_blank" rel="noopener">Escríbenos</a>
       </div>
     </header>
 
@@ -160,13 +164,13 @@ const home = path === '/' ? '' : '/';
           <div class="footer__col">
             <p class="footer__title">Contacto</p>
             <ul>
-              <li><a href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
+              <li><a href={wa} target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
               <li><a href={contact.calendlyUrl} target="_blank" rel="noopener">Agendar llamada</a></li>
             </ul>
           </div>
         </div>
         <div class="footer__bottom">
-          <p>© {year} Automatiza · Ecuador · <a href="/privacidad">Privacidad</a></p>
+          <p>© {year} Automatiza · Guaranda - Ecuador · <a href="/privacidad">Privacidad</a></p>
           <slot name="credits" />
           <a href="#main" class="footer__top-link">Volver arriba <span aria-hidden="true">↑</span></a>
         </div>

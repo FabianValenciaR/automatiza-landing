@@ -3,7 +3,7 @@
 // Borrador para revisar con un abogado (Ley Orgánica de Protección de Datos Personales de Ecuador).
 import Base from '../layouts/Base.astro';
 import '../styles/case.css';
-import { contact } from '../data/site';
+import { whatsappFor } from '../data/site';
 
 const title = 'Política de privacidad | Automatiza';
 const description = 'Qué datos recoge automatiza.ec, para qué los usamos y cómo puedes pedir que se borren.';
@@ -18,7 +18,7 @@ const updated = '2 de diciembre de 2026';
       <p class="legal__date">Última actualización: {updated}</p>
 
       <h2>Quiénes somos</h2>
-      <p>Automatiza es un equipo de desarrollo de software ubicado en Ecuador. Este sitio, automatiza.ec, presenta nuestros servicios y casos de éxito.</p>
+      <p>Automatiza es un equipo de desarrollo de software ubicado en Guaranda, Ecuador. Este sitio, automatiza.ec, presenta nuestros servicios y casos de éxito.</p>
 
       <h2>Qué datos recogemos</h2>
       <p>El sitio no tiene formularios ni cuentas de usuario: no te pedimos nombre, correo ni teléfono aquí. Lo único que se registra es cómo se usa el sitio, mediante <strong>Google Analytics</strong>:</p>
@@ -44,7 +44,7 @@ const updated = '2 de diciembre de 2026';
       <p>Si no quieres que Google Analytics registre tus visitas, puedes bloquear las cookies en tu navegador o instalar el <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">complemento de inhabilitación de Google Analytics</a>.</p>
 
       <div class="actions legal__cta">
-        <a class="btn btn--primary" href={contact.whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn btn--primary" href={whatsappFor('/privacidad')} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       </div>
     </div>
   </section>

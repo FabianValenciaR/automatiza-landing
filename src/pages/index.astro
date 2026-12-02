@@ -6,7 +6,7 @@ import Scene from '../components/Scene.astro';
 import '../styles/scenes.css';
 import '../styles/showcase.css';
 import '../styles/case.css';
-import { contact, services, steps, faq, capabilities, experience, team, yaguiUrco, cacao, boletos } from '../data/site';
+import { contact, services, steps, faq, capabilities, experience, team, yaguiUrco, cacao, boletos, money, whatsappService } from '../data/site';
 
 const title = 'Automatiza | Software a la medida para pymes en Ecuador';
 const description = 'Agencia de software a la medida para pymes en Ecuador: sistemas web, apps móviles, tiendas en línea, integraciones, automatizaciones e IA. Desarrollo acelerado con IA y revisado por un desarrollador senior.';
@@ -17,7 +17,6 @@ const proof = [
   { value: cacao.teaser.value, label: 'en costo de nube' },
   { value: boletos.teaser.value, label: 'datos pedidos en caja' },
 ];
-const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
 <Base title={title} description={description}>
       <!-- Hero: foto de fondo, titular centrado y el producto saliendo hacia abajo -->
@@ -85,7 +84,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
         <div class="container">
           <div class="head head--center" data-reveal>
             <h2 id="services-h">Lo que podemos resolverte</h2>
-            <p class="head__lead">Precios de referencia en dólares. Cada propuesta se ajusta a tu caso.</p>
+            <p class="head__lead">Precios de referencia en dólares, más IVA. Cada propuesta se ajusta a tu caso.</p>
           </div>
 
           <div class="bento">
@@ -94,8 +93,10 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               <div class="card__text">
                 <h3>{chatbot.title}</h3>
                 <p>{chatbot.text}</p>
+                <p class="card__incl"><span>Incluye:</span> {chatbot.includes}</p>
                 <p class="price"><span>{chatbot.what}, desde</span> <strong>{money(chatbot.price)}</strong></p>
                 {chatbot.note && <p class="price__note">{chatbot.note}</p>}
+                <a class="card__cta" href={whatsappService(chatbot.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
@@ -104,7 +105,9 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               <div class="card__text">
                 <h3>{automations.title}</h3>
                 <p>{automations.text}</p>
+                <p class="card__incl"><span>Incluye:</span> {automations.includes}</p>
                 <p class="price"><span>{automations.what}, desde</span> <strong>{money(automations.price)}</strong></p>
+                <a class="card__cta" href={whatsappService(automations.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
@@ -113,7 +116,9 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               <div class="card__text">
                 <h3>{agents.title}</h3>
                 <p>{agents.text}</p>
+                <p class="card__incl"><span>Incluye:</span> {agents.includes}</p>
                 <p class="price"><span>{agents.what}, desde</span> <strong>{money(agents.price)}</strong></p>
+                <a class="card__cta" href={whatsappService(agents.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
 
@@ -122,7 +127,10 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
               <div class="card__text">
                 <h3>{web.title}</h3>
                 <p>{web.text}</p>
+                <p class="card__incl"><span>Incluye:</span> {web.includes}</p>
                 <p class="price"><span>{web.what}, desde</span> <strong>{money(web.price)}</strong></p>
+                {web.extra && <p class="price price--extra"><span>{web.extra.what}, desde</span> <strong>{money(web.extra.price)}</strong></p>}
+                <a class="card__cta" href={whatsappService(web.what)} target="_blank" rel="noopener">Consultar por WhatsApp <span aria-hidden="true">→</span></a>
               </div>
             </article>
           </div>

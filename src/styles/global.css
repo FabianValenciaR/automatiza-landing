@@ -271,6 +271,11 @@ button.cap:hover:not(.is-active) { border-color: var(--ink-2); }
   .card__text { padding: var(--space-lg); }
   .card__text h3 { font-size: var(--text-lg); }
   .card__text p { font-size: var(--text-sm); }
+  .card__text { gap: var(--space-xs); }
+  .card .price { flex-direction: column; align-items: flex-start; padding-top: var(--space-sm); gap: 0; }
+  .card .price strong { font-size: 1.75rem; }
+  .card .price--extra { padding-top: var(--space-2xs); }
+  #servicios .head__lead { max-width: 66ch; }
 }
 .card__text p { max-width: 46ch; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-md); font-size: var(--text-sm); color: var(--muted); }
@@ -494,3 +499,14 @@ button.cap:hover:not(.is-active) { border-color: var(--ink-2); }
 .legal .eyebrow { display: table; }
 .legal a:not(.btn) { color: var(--forest); font-weight: 600; }
 .legal__cta { margin-top: var(--space-xl); }
+
+/* Enlace de cada servicio a WhatsApp con el servicio ya escrito en el mensaje */
+.card__cta { align-self: flex-start; margin-top: var(--space-xs); padding-block: var(--space-2xs); color: var(--forest); font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
+.card__cta span { display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
+.card__cta:hover span { transform: translateX(4px); }
+.card__cta:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+/* Qué incluye el precio "desde" y segundo precio (app móvil) en la tarjeta del sistema web */
+.card__incl { font-size: var(--text-sm); line-height: 1.45; color: var(--ink-2); }
+.card__incl span { font-weight: 700; color: var(--ink); }
+.price--extra { margin-top: 0; padding-top: var(--space-xs); }
